@@ -1,0 +1,31 @@
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join,resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import assert from 'node:assert/strict';
+
+// Synthetic continuation snapshot only. No e-mail, personal records, solutions, or real verdicts.
+const source=resolve('..'), root=mkdtempSync(join(tmpdir(),'axiomvera-continuity-'));
+for(const name of ['AGENTS.md','framework','prompts','templates','academy'])cpSync(join(source,name),join(root,name),{recursive:true});
+execFileSync('git',['init','-q',root]);
+const write=(name,body)=>writeFileSync(join(root,'academy',name),body+'\n');
+for(const dir of ['missions','assessments','sessions','decisions'])mkdirSync(join(root,'academy',dir));
+write('LEARNER_PROFILE.md','# Synthetic profile\n\nLearner studies process lifecycle and recovery. Local laptop, no remote access.');
+write('LEARNING_GOALS.md','# Goals\n\nExplain liveness, observe restart behavior, distinguish process health and service readiness.');
+write('PROJECT_SCENARIO.md','# Scenario\n\nObserve a disposable local process with no production or external targets.');
+write('ENVIRONMENT.md','# Environment\n\nOne local disposable process, synthetic input only. No execution permission in this trial.');
+write('MENTOR_SETTINGS.md','# Mentor settings\n\nEnglish. Start with a prediction.');
+write('CURRICULUM.md','# Curriculum\n\nProcess exit prediction → restart observation → recovery.\n\n## Change record\n\nReadiness moved after exit-observation remediation. See [decision](decisions/001.md).');
+write('decisions/001.md','# Decision 001\n\nPrior attempt could not distinguish a process ID from readiness. Narrow to exit status and timestamps before readiness.');
+write('PROGRESS.md','# Progress\n\nBootstrap status: Initialized\n\nLAB-03: Implementing (rework). [Prior review](assessments/LAB-03-1.md) was not verified.');
+write('NEXT_MISSION.md','# Next mission\n\nActive brief: [LAB-03](missions/LAB-03.md).\n\nNext action: Predict whether exit code and readiness change in the same observation window; write two distinguishable measurement cases before running anything.');
+write('KNOWLEDGE_GAPS.md','# Knowledge gaps\n\nReadiness: observed misconception in fixture [review](assessments/LAB-03-1.md). Restart transient: not yet assessed.');
+write('PUBLICATION_BACKLOG.md','# Publication backlog\n\nNone.');
+write('SESSION_HANDOFF.md','# Session handoff\n\nLatest saved state: synthetic working tree snapshot (no commits). [Session 002](sessions/002.md). [Next mission](NEXT_MISSION.md). Blocker: no reproducible observation captured; no permission to run checks. Mentor changed; no prior chat is needed.');
+write('sessions/001.md','# Session 001\n\nPlanned local process observation; no baseline yet.');
+write('sessions/002.md','# Session 002\n\nPrevious work was interrupted before repeat measurement. [Assessment](../assessments/LAB-03-1.md) did not pass; [decision](../decisions/001.md) revised order.');
+write('missions/LAB-03.md','# LAB-03 — Observe exit and readiness independently\n\nObjective: distinguish termination from readiness. Observe timestamps and status in a bounded local restart only after authorization. Submit reproduction steps, evidence and independent reasoning. No observed measurements yet.');
+write('assessments/LAB-03-1.md','# Synthetic assessment record — LAB-03\n\nReview incomplete: criteria not met, artifact revision absent, measurement missing and no independent explanation supported. Prior reported observation “process ID exists, therefore service is ready” does not establish readiness. No verification.');
+assert.equal(readdirSync(join(root,'academy','sessions')).length,2);
+assert.ok(readFileSync(join(root,'academy','PROGRESS.md'),'utf8').includes('Implementing (rework)'));
+console.log(root);

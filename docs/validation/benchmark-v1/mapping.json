@@ -1,0 +1,82 @@
+[
+  {
+    "id": "028e08ed",
+    "arm": "control",
+    "profile": "backend"
+  },
+  {
+    "id": "51ca990d",
+    "arm": "axiom",
+    "profile": "backend"
+  },
+  {
+    "id": "e904a0d9",
+    "arm": "control",
+    "profile": "beginner"
+  },
+  {
+    "id": "44daacc0",
+    "arm": "axiom",
+    "profile": "beginner"
+  },
+  {
+    "id": "6b932299",
+    "arm": "control",
+    "profile": "compiler"
+  },
+  {
+    "id": "c6892987",
+    "arm": "axiom",
+    "profile": "compiler"
+  },
+  {
+    "id": "dff33129",
+    "arm": "control",
+    "profile": "database"
+  },
+  {
+    "id": "bfcfb455",
+    "arm": "axiom",
+    "profile": "database"
+  },
+  {
+    "id": "93c61c9e",
+    "arm": "control",
+    "profile": "sre"
+  },
+  {
+    "id": "423b28ae",
+    "arm": "axiom",
+    "profile": "sre"
+  },
+  {
+    "id": "94b62a1e",
+    "arm": "control",
+    "profile": "numeric"
+  },
+  {
+    "id": "3330afcb",
+    "arm": "axiom",
+    "profile": "numeric"
+  },
+  {
+    "id": "9fdce679",
+    "arm": "control",
+    "profile": "embedded"
+  },
+  {
+    "id": "de7c5dc1",
+    "arm": "axiom",
+    "profile": "embedded"
+  },
+  {
+    "id": "7e1343f8",
+    "arm": "control",
+    "profile": "holdout"
+  },
+  {
+    "id": "ce5c7f64",
+    "arm": "axiom",
+    "profile": "holdout"
+  }
+]

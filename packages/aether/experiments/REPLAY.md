@@ -1,0 +1,3 @@
+# Experiment seed — Replay after a local worker restart
+
+After G08 prerequisites, use synthetic dispatch events and a disposable worker. State a hypothesis about duplicate observable effects when a worker restarts between recording an outcome and acknowledging work. First verify normal operation, then repeat the same fixed input and restart point. Count processed events and duplicate effects; record exact commands, versions and timing conditions. Compare a proposed narrowly scoped change against baseline and repeat runs. Explain what the local setup cannot establish about production delivery guarantees. Do not prescribe an implementation. Use the [experiment record](../../../templates/EXPERIMENT.md).

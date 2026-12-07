@@ -1,0 +1,42 @@
+---
+import Site from '../layouts/Site.astro';
+import PackageCard from '../components/PackageCard.astro';
+import Prompt from '../components/Prompt.astro';
+import { packages } from '../lib/content';
+import { brand, path } from '../lib/site';
+const primary = packages[0];
+---
+<Site description="Experimental framework for personal AI-assisted academies. The website prepares configuration and bootstrap instructions; your agent does the reasoning.">
+  <section class="hero hero-home" data-enter><div class="wrap split">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> PROJECT-BASED ENGINEERING EDUCATION</p>
+      <h1>Build knowledge.<br /><span>Engineer mastery.</span></h1>
+      <p class="lead">Turn one project into a personal engineering academy. Your AI mentor can adapt the curriculum. You write the code, test your assumptions, and keep the evidence in Git.</p>
+      <div class="actions"><a class="button primary" href={path('create-academy/')}>Create your academy <span aria-hidden="true">↗</span></a><a class="button secondary" href={path('packages/')}>Explore packages</a></div>
+      <p class="meta-line">Markdown-first <span>·</span> No mandatory runtime <span>·</span> Experimental v0.1.0-alpha</p>
+    </div>
+    <div class="hero-art"><img src={brand('banner.svg')} alt="Axiomvera AV monogram above geometric tiles for learning, engineering, and reusable packages" width="1280" height="640" fetchpriority="high" /></div>
+  </div></section>
+  <section class="section surface"><div class="wrap split">
+    <div><p class="eyebrow">01 / THE PROBLEM</p><h2>Training that survives a new chat.</h2><p class="lead">A roadmap can tell you what to read. It can’t tell you what you understand. A chat can give you a hint today, but the next session may not know where you stopped.</p></div>
+    <div class="terminal"><div class="terminal-bar"><span>ACADEMY / STATE</span><span class="dot"></span></div><dl class="state-list"><div><dt>CURRICULUM</dt><dd>What to learn, and why now</dd></div><div><dt>NEXT_MISSION</dt><dd>One concrete next action</dd></div><div><dt>ASSESSMENT</dt><dd>What the evidence supports</dd></div><div><dt>SESSION_HANDOFF</dt><dd>Where a new mentor resumes</dd></div></dl></div>
+  </div></section>
+  <section class="section"><div class="wrap">
+    <div class="section-head"><p class="eyebrow">02 / THE LEARNING CYCLE</p><h2>Build before you claim mastery.</h2><p class="lead">Make a prediction. Try it. Explain what happened. Change your design only when the evidence gives you a reason.</p></div>
+    <ol class="cycle" aria-label="Learning lifecycle">{['Learn','Build','Break','Understand','Rebuild','Share'].map((step,i)=><li><span>0{i+1}</span>{step}</li>)}</ol>
+    <a class="text-link" href={path('how-it-works/')}>See how the cycle works →</a>
+  </div></section>
+  <section class="section surface"><div class="wrap split">
+    <div><p class="eyebrow">03 / THE FRAMEWORK</p><h2>Keep the method. Change the subject.</h2><p class="lead">Axiomvera Core sets the learning rules. Packages supply a project and curriculum. Your instance owns your decisions and evidence.</p><a class="text-link" href={path('docs/')}>Read the framework docs →</a></div>
+    <ol class="layers" aria-label="Framework architecture"><li><span>01</span><strong>Core</strong><small>Roles, protocols, evidence</small></li><li><span>02</span><strong>Package or custom plan</strong><small>Starting curriculum and scenario</small></li><li><span>03</span><strong>Your academy instance</strong><small>Personal learning state in Git</small></li></ol>
+  </div></section>
+  <section class="section"><div class="wrap split">
+    <div><p class="eyebrow">04 / AXIOMVERA PACKAGES</p><h2>Start with a project worth keeping.</h2><p class="lead">A package gives you learning objectives and a project. Your mentor assesses where to start instead of making you repeat what you can already demonstrate.</p><a class="text-link" href={path('packages/')}>Browse the catalog →</a></div>
+    {primary && <PackageCard pkg={primary} />}
+  </div></section>
+  <section class="section surface"><div class="wrap split">
+    <div><p class="eyebrow">05 / QUICK START</p><h2>Bring your own project.</h2><ol class="number-list"><li>Create a private or local copy.</li><li>Open it with a mentor and use the prompt.</li><li>Review your plan and begin one mission.</li></ol><a class="text-link" href={path('getting-started/')}>Read the setup guide →</a></div>
+    <Prompt id="home-prompt" instruction={'Initialize my personal academy with Axiomvera.\nI want a custom path. Ask what I know, what I want\nto build, and what tools I have. Propose one first\nmission; leave the implementation to me.'} />
+  </div></section>
+  <section class="section closing"><div class="wrap"><p class="eyebrow">06 / CONTRIBUTIONS</p><h2>Help shape the framework.</h2><p class="lead">Review a protocol, test a new learning path, or propose a package. Better learning outcomes have not been established.</p><a class="button primary" href={path('contributing/')}>Read the contribution guide →</a></div></section>
+</Site>

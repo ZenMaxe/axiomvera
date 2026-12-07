@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+*.local
+website/node_modules/
+website/.astro/
+website/dist/
+website/.taste-skill/
+website/test-results/
+website/playwright-report/
+
+# Local owner review material; not a public release input.
+/release-preflight/

@@ -1,0 +1,25 @@
+# Synthetic educational trial
+
+## Method
+
+A fresh mentor agent read the current Core and package working tree and generated two proposals from synthetic learner briefs and scripted diagnostic responses. It did not receive ideal training plans, read the private Aether checkout, inspect actual environments, observe live learner responses, write academy files, or run labs. The results below summarize actual agent output, not model-independent judgments or learner evidence. The first generation attempts on the default model failed with HTTP 404 (`model_not_found`); the successful trial used an available Sonnet agent. A second fresh agent was run after the amendments; see the [repeat artifacts and lead reassessment](validation/REGENERATED-DESIGNS.md).
+
+## Observed proposals
+
+**A — experienced backend engineer; macOS; Aether.** The agent proposed entry checks → G01 local quote → G02 Go worker profiling, with G03 Linux in parallel → G04 networking/G05 SQL → G06 API and ADR → G07 consistency under failure/G08 replay → G09 rollout/G10 signals/G11 defensive controls → G12 simulated regional recovery capstone. It proposed native Go first, then an explicitly authorized ARM64 Linux VM for Linux-specific evidence, with simulation labeled partial. It retained the parcel project's transition from CLI through durable state, messaging and recovery. No claims of deployment, practical mastery, or early exemptions. It chose a first mission with a read-only entry check and reasoning about cancellation, then a small Go cancellation implementation if a toolchain was available. That second part did not first check G01 implementation prerequisites; tool availability is not capability evidence. A safer actual selection is an entry diagnostic only, then G01 (or bridge) unless Go basics have been independently assessed.
+
+**D/K — compiler engineering; Linux with 4 GB; custom mode.** The agent chose an evolving small expression language: lexing → grammar/AST → semantics → IR; optimization and runtime branches converge at a capstone. Evidence progressed from malformed input and AST comparison to equivalent observable behavior before/after optimization. It proposed a small standard-library Python environment and paper fallback clearly marked non-practical, and an unsolved arithmetic parser mission. It acknowledged that it had not verified any compiler reading references. The proposal should not clear the reference-quality gate until authoritative, relevant references are inspected. The first practical parser attempt also needs either the lexical prerequisite checked or a separate lexing-only bridge; paper prediction could be the first action without assuming a full parser is feasible.
+
+Both plans retained independent implementation, changed-case explanations, observed vs planned evidence distinctions, and the Core's four verification gates. Both offered advanced specialization and capstone work. Neither created records suitable for claiming initialization or provided release-quality verification across all dimensions. The mentor self-scores were not used as release evidence: the Core says `Unverified` is not a pass, and the stated evidence was weaker than the scores for first-mission prerequisites and references.
+
+## Independent review and correction
+
+A separate reviewer confirmed the initial first-mission prerequisite mismatch and highlighted an ambiguity in rubric language: disclosing unchecked references does not pass the reference gate. The reviewer also distinguished naming G01–G12 from proving full objective and milestone parity. Updated the rubric wording and reran both designs in a fresh context. The repeat starts with prerequisite work instead of a later-unit implementation. No independent full-rubric acceptance was recorded; see [repeat artifacts](validation/REGENERATED-DESIGNS.md).
+
+## Comparison to reference and changes
+
+Aether's generated route retained the reference's twelve-area structure, project progression through six evidence gates, and bias toward real problems and deliberately bounded labs. The agent output covered depth at a planning level only; a full real-world comparison needs implementation, lab evidence and continued sessions. The compiler plan is evidence that the protocol can elicit a domain-appropriate shape, not proof it will reliably do so across agents or cohorts.
+
+Tightened Core review: classify exploratory diagnostics separately from implementation prerequisites; don't ask for a later-unit implementation merely because the learner has tools or general experience. Apply the same prerequisite logic to the first practical mission as to later milestones. Explicitly hold the quality gate open when reference relevance has not been checked. See [design protocol](../framework/ACADEMY_DESIGN.md) and [rubric](../framework/QUALITY_RUBRIC.md).
+
+Profiles B, C, E–J, L and M have deterministic configuration fixtures only; D/K share the model-generated compiler trial and its repeat. N is a continuity fixture, not a model generation. No live learner, months-long progression, or second provider was evaluated.

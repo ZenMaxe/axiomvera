@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="144" viewBox="0 0 960 180" role="img" aria-labelledby="title">
+<title id="title">Template: three replaceable milestone stages</title>
+<defs><linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ECFEFF"/><stop offset=".47" stop-color="#5EEAD4"/><stop offset="1" stop-color="#14B8A6"/></linearGradient><radialGradient id="glow" cx="82%" cy="42%" r="58%"><stop stop-color="#14B8A6" stop-opacity=".24"/><stop offset="1" stop-color="#081421" stop-opacity="0"/></radialGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#5EEAD4" stroke-opacity=".09" fill="none"/></pattern></defs>
+<rect width="960" height="180" rx="18" fill="#081421"/><rect width="960" height="180" rx="18" fill="url(#grid)"/><rect width="960" height="180" rx="18" fill="url(#glow)"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="37" fill="#5EEAD4" font-size="18" font-weight="700" text-anchor="start">MILESTONE OVERVIEW</text><path d="M140 107H820" stroke="#398684" stroke-width="2"/><circle cx="140" cy="107" r="19" fill="#102332" stroke="#5EEAD4"/><text x="140" y="155" fill="#F8FAFC" font-size="17" font-weight="700" text-anchor="middle">Entry project</text><circle cx="480" cy="107" r="19" fill="#102332" stroke="#5EEAD4"/><text x="480" y="155" fill="#F8FAFC" font-size="17" font-weight="700" text-anchor="middle">Working system</text><circle cx="820" cy="107" r="19" fill="#102332" stroke="#5EEAD4"/><text x="820" y="155" fill="#F8FAFC" font-size="17" font-weight="700" text-anchor="middle">Demonstrated outcome</text>
+</g>
+</svg>

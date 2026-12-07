@@ -1,0 +1,34 @@
+schema_version: "0.1"
+framework_compatibility: "0.1"
+id: aether
+name: Aether Engineering Academy
+version: "0.1.0"
+status: experimental
+description: Evolve a parcel delivery and dispatch platform to learn backend, infrastructure and distributed systems.
+domains: [backend-engineering, systems-engineering, distributed-systems, cloud-native, sre]
+target_audience: [backend-engineers, software-engineers]
+default_language: en
+personalization:
+  language: configurable
+  pace: configurable
+  curriculum: adaptive
+  assessments: adaptive
+  missions: progressively-generated
+entrypoints:
+  curriculum: CURRICULUM.md
+  scenario: PROJECT_SCENARIO.md
+  prerequisites: PREREQUISITES.md
+  mentor_guidelines: MENTOR_GUIDELINES.md
+website:
+  tagline: From first principles to distributed systems.
+  accent: "#14B8A6"
+  accent_dark: "#5EEAD4"
+  accent_light: "#08766D"
+  logo: assets/logo.svg
+  hero: assets/hero.svg
+  cover: assets/cover.png
+  curriculum: assets/curriculum.svg
+  assets:
+    - assets/features/domains.svg
+    - assets/learning-journey.svg
+    - assets/project-evolution.svg

@@ -1,0 +1,41 @@
+---
+import { brand, path, repo } from '../lib/site';
+import '../styles/site.css';
+interface Props { title?: string; description: string; share?: string; noindex?: boolean; accent?: string; dark?: string; light?: string; }
+const {title,description,share=brand('social-preview.png'),noindex,accent,dark,light}=Astro.props;
+const name=title ? `${title} | Axiomvera` : 'Axiomvera — Build knowledge. Engineer mastery.';
+const canonical=new URL(Astro.url.pathname,Astro.site);
+const image=new URL(share,Astro.site);
+const nav=[['Packages','packages/'],['How it works','how-it-works/'],['Docs','docs/'],['Create','create-academy/']];
+---
+<!doctype html>
+<html lang="en" data-type="software" style={[accent && `--package-accent:${accent}`,dark && `--package-dark:${dark}`,light && `--package-light:${light}`].filter(Boolean).join(";") || undefined}>
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{name}</title><meta name="description" content={description} />
+    <meta name="page-type" content="software" /><meta name="site-kind" content="software" />
+    <meta name="color-scheme" content="dark light" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" /><meta property="og:site_name" content="Axiomvera" />
+    <meta property="og:title" content={name} /><meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} /><meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={title ? `${title} — Axiomvera` : 'Axiomvera geometric AV mark and wordmark'} />
+    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={image} />
+    <link rel="icon" type="image/svg+xml" href={brand('logo-mark.svg')} />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="wordmark" href={path()}><img src={brand('logo-mark.svg')} width="30" height="24" alt="" /> Axiomvera</a>
+        <nav aria-label="Primary">{nav.map(([label,where])=><a href={path(where)} aria-current={Astro.url.pathname===path(where) ? 'page' : undefined}>{label}</a>)}</nav>
+        <a class="github" href={repo}>GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <main id="content" tabindex="-1"><slot /></main>
+    <footer><div class="wrap footer-inner">
+      <div><a class="wordmark" href={path()}><img src={brand('logo-mark.svg')} width="27" height="22" alt="" /> Axiomvera</a><p>Build knowledge. Engineer mastery.</p></div>
+      <nav aria-label="Project"><a href={path('about/')}>About</a><a href={path('contributing/')}>Contributing</a><a href={path('package-authoring/')}>Author a package</a><a href={repo}>GitHub ↗</a></nav>
+    </div></footer>
+  </body>
+</html>

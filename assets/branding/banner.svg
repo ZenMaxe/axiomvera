@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title">
+<title id="title">Axiomvera. Build knowledge. Engineer mastery.</title>
+<defs><linearGradient id="av" x2=".8" y2="1"><stop stop-color="#F8FAFC"/><stop offset=".55" stop-color="#A78BFA"/><stop offset="1" stop-color="#6340C9"/></linearGradient><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#A78BFA" stroke-opacity=".12"/></pattern>
+<radialGradient id="glow" cx="50%" cy="100%" r="72%"><stop stop-color="#8B5CF6" stop-opacity=".32"/><stop offset="1" stop-color="#0B1020" stop-opacity="0"/></radialGradient>
+<linearGradient id="panel" x2="0" y2="1"><stop stop-color="#151B2E"/><stop offset="1" stop-color="#282050"/></linearGradient></defs>
+<rect width="1280" height="640" fill="#0B1020"/>
+<rect width="1280" height="640" fill="url(#grid)"/>
+<rect width="1280" height="640" fill="url(#glow)"/>
+<g stroke="#A78BFA" fill="none" opacity=".42"><circle cx="223" cy="241" r="138"/><path d="M56 166h330M56 313h330M223 80v320m-126-36 250-248m-251 26 256 193"/><path d="M381 140v195" stroke-width="2"/></g>
+<g transform="translate(100 143) scale(1.43)"><path d="M8 106 64 10l46 74 31-52h25l-56 94L64 51l-32 55z" fill="url(#av)"/>
+<path d="m63 78 17 28H46z" fill="#8B5CF6" opacity=".8"/></g>
+<g font-family="Arial, Helvetica, sans-serif">
+  <text x="423" y="232" fill="#F8FAFC" font-size="88" font-weight="700" letter-spacing="0.7">AXIOM<tspan fill="#A78BFA">VERA</tspan></text>
+  <text x="426" y="291" fill="#F8FAFC" font-size="38">Build knowledge. Engineer mastery.</text>
+  <text x="427" y="338" fill="#94A3B8" font-size="24">Experimental framework for personal AI-powered academies</text>
+</g>
+<g stroke="#A78BFA" fill="none" opacity=".35"><path d="M0 591 406 438 840 604l440-171M0 494l370 146m132 0 438-164 340 126M141 640l484-181 471 181"/></g>
+<g stroke="#A78BFA"><path d="M268 503 405 449l138 54-138 54zM268 503v24l137 54 138-54v-24M405 557v24" fill="url(#panel)"/><path d="m508 453 137-54 138 54-138 54zM508 453v24l137 54 138-54v-24M645 507v24" fill="url(#panel)"/><path d="m747 504 137-54 138 54-138 54zM747 504v24l137 54 138-54v-24M884 558v24" fill="url(#panel)"/></g>
+<g fill="none" stroke="#A78BFA" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M405 488q-11-8-27-4v24q17-3 27 5 10-8 27-5v-24q-16-4-27 4zm0 0v25"/>
+  <path d="m631 437-18 10 18 10m28-20 18 10-18 10m-9-24-11 30"/>
+  <path d="m884 477 26 10-26 10-26-10zm-26 22 26 10 26-10m-52 12 26 10 26-10"/>
+</g>
+<g fill="#F8FAFC"><circle cx="268" cy="503" r="3"/><circle cx="645" cy="507" r="3"/><circle cx="1022" cy="504" r="3"/></g>
+</svg>

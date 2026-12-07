@@ -1,0 +1,11 @@
+---
+import Site from '../../layouts/Site.astro';
+import { coreDocs, document, markdown, type CoreDoc } from '../../lib/content';
+import { path, source } from '../../lib/site';
+export const getStaticPaths=()=> (Object.keys(coreDocs) as CoreDoc[]).filter(id=>!['contributing','package-authoring'].includes(id)).map(id=>({params:{id}}));
+const d=document(Astro.params.id as CoreDoc);
+---
+<Site title={d.title} description={d.description}>
+  <section class="page-head" data-enter><div class="wrap"><p class="eyebrow"><a href={path('docs/')}>DOCUMENTATION</a></p><h1>{d.title}</h1><p class="lead">{d.description}</p><a class="text-link" href={source(d.file)}>Read source on GitHub ↗</a></div></section>
+  <div class="section surface"><article class="wrap prose"><Fragment set:html={markdown(d.body,d.file)} /></article></div>
+</Site>

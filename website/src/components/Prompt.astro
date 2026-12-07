@@ -1,0 +1,27 @@
+---
+const { id, instruction } = Astro.props as {id:string;instruction:string};
+---
+<div class="terminal" data-prompt>
+  <div class="terminal-bar"><span>MENTOR INPUT</span><button type="button" data-copy aria-controls={id} hidden>Copy prompt</button></div>
+  <pre id={id}><code>{instruction}</code></pre>
+  <span class="visually-hidden" aria-live="polite" data-copy-status></span>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-prompt]').forEach(panel => {
+    const button = panel.querySelector<HTMLButtonElement>('[data-copy]');
+    const status = panel.querySelector('[data-copy-status]');
+    const code = panel.querySelector('code');
+    if (!button || !status || !code || !navigator.clipboard) return;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        status.textContent = 'Prompt copied.';
+        button.textContent = 'Copied';
+      } catch {
+        status.textContent = 'Clipboard unavailable. Select and copy the prompt manually.';
+        button.textContent = 'Copy manually';
+      }
+    });
+  });
+</script>

@@ -1,0 +1,493 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Axiomvera builder configuration 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "framework_version",
+    "source",
+    "initialization_status",
+    "academy",
+    "learner",
+    "objectives",
+    "scenario",
+    "laboratory",
+    "agents",
+    "repository",
+    "assessment"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "framework_version": {
+      "const": "0.1"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "commit"
+      ],
+      "properties": {
+        "repository": {
+          "const": "https://github.com/ZenMaxe/axiomvera"
+        },
+        "commit": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40,64}$"
+            }
+          ]
+        }
+      }
+    },
+    "initialization_status": {
+      "const": "not_initialized"
+    },
+    "academy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "package",
+        "curriculum_adaptations"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "custom",
+            "package",
+            "adapt"
+          ]
+        },
+        "package": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "version"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "curriculum_adaptations": {
+          "type": "array",
+          "maxItems": 0
+        }
+      }
+    },
+    "learner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skills",
+        "learning_preferences",
+        "career_objectives",
+        "experience",
+        "language"
+      ],
+      "properties": {
+        "skills": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "learning_preferences": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "career_objectives": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "experience": {
+          "enum": [
+            "beginner",
+            "some experience",
+            "experienced",
+            "not sure"
+          ]
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        }
+      }
+    },
+    "objectives": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domains",
+        "technologies",
+        "time_available",
+        "interests_and_gaps",
+        "depth",
+        "pace"
+      ],
+      "properties": {
+        "domains": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "technologies": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "time_available": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "interests_and_gaps": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "depth": {
+          "enum": [
+            "foundations",
+            "working proficiency",
+            "deep systems understanding",
+            "let AI decide"
+          ]
+        },
+        "pace": {
+          "enum": [
+            "steady",
+            "intensive",
+            "flexible",
+            "let AI decide"
+          ]
+        }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "notes",
+        "decision"
+      ],
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "decision": {
+          "enum": [
+            "generate",
+            "own",
+            "adapt",
+            "package"
+          ]
+        }
+      }
+    },
+    "laboratory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "os",
+        "architecture",
+        "memory",
+        "storage",
+        "containers",
+        "virtualization",
+        "development_environment",
+        "remote_availability",
+        "cloud_availability",
+        "budget",
+        "network_restrictions",
+        "tools",
+        "strategy"
+      ],
+      "properties": {
+        "os": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "architecture": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "memory": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "storage": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "containers": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "virtualization": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "development_environment": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "remote_availability": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "cloud_availability": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "budget": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "network_restrictions": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "tools": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "strategy": {
+          "enum": [
+            "local",
+            "remote",
+            "hybrid",
+            "not sure"
+          ]
+        }
+      }
+    },
+    "agents": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mentor",
+        "coding_assistant",
+        "mentor_access"
+      ],
+      "properties": {
+        "mentor": {
+          "enum": [
+            "generic",
+            "ChatGPT",
+            "Codex",
+            "Claude Code"
+          ]
+        },
+        "coding_assistant": {
+          "enum": [
+            "generic",
+            "Codex",
+            "Claude Code",
+            "other"
+          ]
+        },
+        "mentor_access": {
+          "enum": [
+            "local",
+            "github",
+            "chat",
+            "remote",
+            "not sure"
+          ]
+        }
+      }
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "storage",
+        "start"
+      ],
+      "properties": {
+        "storage": {
+          "enum": [
+            "local",
+            "remote",
+            "synced",
+            "let AI decide"
+          ]
+        },
+        "start": {
+          "enum": [
+            "template",
+            "existing",
+            "let AI decide"
+          ]
+        }
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "state"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "framework/ASSESSMENT_PROTOCOL.md"
+        },
+        "state": {
+          "const": "not_assessed"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "academy": {
+            "properties": {
+              "mode": {
+                "const": "custom"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "academy": {
+            "properties": {
+              "package": {
+                "type": "null"
+              }
+            }
+          },
+          "scenario": {
+            "properties": {
+              "decision": {
+                "not": {
+                  "const": "package"
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "academy": {
+            "properties": {
+              "package": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scenario": {
+            "properties": {
+              "decision": {
+                "const": "own"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "scenario": {
+            "properties": {
+              "notes": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

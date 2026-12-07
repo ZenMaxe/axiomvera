@@ -1,0 +1,28 @@
+schema_version: "0.1"
+framework_compatibility: "0.1"
+id: replace-me
+name: Replace with package title
+version: "0.1.0"
+status: experimental
+description: Replace with a short description.
+domains: [replace-me]
+target_audience: [replace-me]
+default_language: en
+personalization:
+  language: configurable
+  pace: configurable
+  curriculum: adaptive
+  assessments: adaptive
+  missions: progressively-generated
+entrypoints:
+  curriculum: CURRICULUM.md
+  scenario: PROJECT_SCENARIO.md
+  prerequisites: PREREQUISITES.md
+  mentor_guidelines: MENTOR_GUIDELINES.md
+# Optional website publishing metadata; replace the sample values.
+# website:
+#   tagline: Short capability-focused tagline.
+#   hero: assets/hero.svg
+#   accent: "#14B8A6"
+#   accent_dark: "#5EEAD4"
+#   accent_light: "#08766D"

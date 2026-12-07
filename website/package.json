@@ -1,0 +1,33 @@
+{
+  "name": "axiomvera-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "verify": "node scripts/verify.mjs",
+    "test:browser": "playwright test",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:discovery": "node scripts/smoke-discovery.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "astro": "^6.0.0",
+    "marked": "^17.0.0",
+    "saxes": "^6.0.0",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.0",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.0"
+  }
+}

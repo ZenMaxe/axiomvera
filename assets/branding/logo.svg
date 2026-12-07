@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 136" role="img" aria-labelledby="title">
+<title id="title">Axiomvera wordmark</title>
+<defs><linearGradient id="av" x2=".8" y2="1"><stop stop-color="#F8FAFC"/><stop offset=".55" stop-color="#A78BFA"/><stop offset="1" stop-color="#6340C9"/></linearGradient></defs>
+<rect width="500" height="136" rx="18" fill="#0B1020"/>
+<g transform="translate(13 10) scale(.86)"><path d="M8 106 64 10l46 74 31-52h25l-56 94L64 51l-32 55z" fill="url(#av)"/>
+<path d="m63 78 17 28H46z" fill="#8B5CF6" opacity=".8"/></g>
+<text x="168" y="82" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" letter-spacing="-1.6" fill="#F8FAFC">AXIOM<tspan fill="#A78BFA">VERA</tspan></text>
+</svg>

@@ -1,4 +1,6 @@
-# v0.1.0-alpha licensing decision — approval required
+# v0.1.0-alpha licensing decision — historical pre-approval record
+
+The table below records the original pre-release review. The published project uses [Apache-2.0](../LICENSE) for owner-controlled material. The Aether attribution and [candidate artwork provenance](demo/ARTWORK.md) remain in place. This does not grant trademark clearance or relicense third-party work.
 
 **Recommend Apache-2.0** for original material the owner controls. MIT is short and permits broad reuse with the copyright and permission notice, but has no express patent license. Apache-2.0 adds an express contributor patent grant and patent-termination terms, requires attribution and preservation of applicable notices, and requires prominent change notices on modified files. Both allow commercial reuse and modification; neither grants branding clearance. Apache-2.0 better states the intended terms for independently authored packages and engineering contributions. This recommendation does not grant a license.
 

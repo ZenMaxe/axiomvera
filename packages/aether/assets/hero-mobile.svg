@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="610" viewBox="94 -56 1080 844" role="img" aria-labelledby="title desc">
+<title id="title">The planned Aether dispatch journey</title><desc id="desc">A local terminal leads to a parcel service; storage, dispatch workers and the dotted path to a separate region illustrate later planned milestones.</desc>
+<defs>
+<linearGradient id="ground" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07101e"/><stop offset="1" stop-color="#071a27"/></linearGradient>
+<linearGradient id="plane" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123442"/><stop offset="1" stop-color="#0a1a2c"/></linearGradient>
+<linearGradient id="parcel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9df3df"/><stop offset="1" stop-color="#25bba5"/></linearGradient>
+<radialGradient id="halo" cx="50%" cy="47%" r="58%"><stop stop-color="#28cbb4" stop-opacity=".2"/><stop offset="1" stop-color="#0a1726" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#5ed8ca" stroke-opacity=".10" fill="none"/></pattern></defs>
+
+<rect y="-60" width="1200" height="920" fill="url(#ground)"/><rect y="-60" width="1200" height="920" fill="url(#halo)"/><rect y="-60" width="1200" height="920" fill="url(#grid)"/>
+<!-- Two modeled infrastructure regions. Dashed edge is a simulated failover, not a deployed service. -->
+<g stroke="#32737e" stroke-width="1.4" fill="url(#plane)">
+<path d="M100 374 548 148 1018 382 569 615Z M100 374v23l469 234 449-229v-20M569 615v16"/>
+<path d="M820 191 973 115 1126 192 971 269Z M820 191v13l151 78 155-77v-13"/>
+</g>
+<g fill="none" stroke="#7fe6d0" stroke-opacity=".19"><path d="M165 376 552 181 950 381 567 576Z M226 404 608 210 M301 441 687 251 M383 481 767 291 M459 519 844 332 M242 335 629 528 M327 293 712 487 M413 250 800 446 M495 209 881 402"/></g>
+<!-- Ingress/API, event stream, persisted state and dispatch workers. -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M267 331 364 379 488 317 M578 354 692 411 787 362 M560 367 485 405 546 436 M813 350 902 305 970 271v-64" stroke="#165263" stroke-width="9"/>
+<path d="M267 331 364 379 488 317 M578 354 692 411 787 362 M560 367 485 405 546 436" stroke="#4ccfb9" stroke-width="2.2"/>
+<path d="M813 350 902 305 970 271v-64" stroke="#83eacb" stroke-width="2" stroke-dasharray="6 9"/>
+<path d="m475 317 13 0-5 10m286 31 18 4-10 11m-242 53 11 10-15 0m431-219 8-10 8 10" stroke="#a4f5dc" stroke-width="2"/>
+</g>
+<!-- Terminal: earliest stage. -->
+<g transform="translate(153 229)" stroke="#55bdba" stroke-width="2" stroke-linejoin="round">
+<path d="M0 75 78 36l92 46-79 39Z M0 75v14l91 46 79-39V82" fill="#102a3a"/>
+<path d="M35 17 111 53v49L35 66Z" fill="#081625"/><path d="m35 17 9-5 76 37v48l-9 5" fill="#185163"/><path d="m49 39 15 15-15 1m21 9 23 11" fill="none" stroke="#85e8d2"/>
+</g>
+<!-- Central service platform and parcel. -->
+<g stroke-linejoin="round">
+<path d="M391 308 560 222 739 311 568 398Z M391 308v24l177 91 171-87v-25M568 398v25" fill="#102c40" stroke="#328b91" stroke-width="2"/>
+<path d="m418 307 143-71 150 74-145 74z" fill="#173f4c" stroke="#4baaa7"/>
+<path d="m462 310 102-52 104 52-103 52Z" fill="#0a202d" stroke="#4baaa7"/>
+<path d="M496 231 563 193 633 228 568 267Z" fill="url(#parcel)" stroke="#9af1df" stroke-width="2"/>
+<path d="M496 231v66l72 36v-66Z" fill="#0b5c62" stroke="#84ead3" stroke-width="2"/>
+<path d="M568 267 633 228v65l-65 40Z" fill="#1ba99b" stroke="#84ead3" stroke-width="2"/>
+<path d="m525 214 73 35v29l-13 8v-29l-73-35z" fill="#d5faef" fill-opacity=".7"/>
+<path d="m581 303 28-17v8l-28 17" fill="#b7f4e3"/>
+</g>
+<!-- Storage is drawn as a volume, not a generic node. -->
+<g transform="translate(553 415)" stroke="#67dac3" stroke-width="1.8" fill="#103946">
+<path d="M-50 13v59c0 11 23 20 50 20s50-9 50-20V13"/><ellipse cy="13" rx="50" ry="20" fill="#20505c"/>
+<path d="M-50 34c0 11 23 20 50 20s50-9 50-20M-50 54c0 11 23 20 50 20s50-9 50-20" fill="none"/><path d="M-20 12h40M0 5v14" stroke="#afefdb"/>
+</g>
+<!-- Workers are repeated as a scaled pair; offset indicates independent replicas. -->
+<g stroke="#55bdba" stroke-width="1.8" stroke-linejoin="round">
+<path d="m735 322 66-34 74 36-67 34Z M735 322v43l73 37 67-35v-43M808 358v44" fill="#123443"/>
+<path d="m811 376 60-31 70 35-61 31Z M811 376v42l69 35 61-31v-42M880 411v42" fill="#10313f"/>
+<path d="m747 341 42 21m-42-10 42 21m34 22 42 21m-42-10 42 21" stroke="#6ee7d1"/>
+</g>
+<!-- Remote recovery region: warm reserve outlined separately from the active stack. -->
+<g fill="#102d3a" stroke="#79dbc7" stroke-width="1.9" stroke-linejoin="round">
+<path d="m910 175 61-31 63 31-63 32Z M910 175v24l61 32 63-32v-24M971 207v24"/>
+<path d="m946 173 25-13 26 13-26 13Z" fill="#285b61"/>
+<path d="M971 160v-42m0-4v-12m-14 17 14-9 14 9" fill="none"/>
+</g>
+<g fill="#a7f6df"><circle cx="344" cy="369" r="3"/><circle cx="398" cy="362" r="3"/><circle cx="653" cy="391" r="3"/><circle cx="718" cy="397" r="3"/><circle cx="903" cy="305" r="3"/><circle cx="971" cy="102" r="3"/></g>
+<g fill="none" stroke="#82e9d4" stroke-opacity=".46"><path d="M79 102h35m-17-17v34m1027 439h35m-17-17v34M82 554h70m-70 8h32m924-473h70m-32 8h32"/></g>
+</svg>

@@ -7,22 +7,25 @@ export const getStaticPaths = () => packages.map(pkg => ({params:{id:pkg.id},pro
 const { pkg }=Astro.props as {pkg:AcademyPackage};
 const { website:w }=pkg;
 const file=`packages/${pkg.id}/README.md`;
+const socialPreview=pkg.assets.includes('social-preview.png') ? path(`media/${pkg.id}/social-preview.png`) : w.cover;
+const mobileHero=pkg.assets.includes('hero-mobile.svg') ? path(`media/${pkg.id}/hero-mobile.svg`) : undefined;
 // The landing page already owns title and hero. Preserve Markdown headings and the remainder unchanged.
 const content=pkg.readme.replace(/^# .*\r?\n+/, '').replace(/^!\[[^\n]*\]\([^\n]*\)\r?\n+/, '');
 ---
-<Site title={pkg.name} description={pkg.description} share={w.cover} accent={w.accent} dark={w.dark} light={w.light}>
+<Site title={pkg.name} description={pkg.description} share={socialPreview} accent={w.accent} dark={w.dark} light={w.light}>
   <section class="hero hero-package" data-enter><div class="wrap split">
     <div><p class="eyebrow"><a href={path('packages/')}>AXIOMVERA PACKAGES</a> / v{pkg.version} / {pkg.status}</p>
-      <h1>{pkg.name}</h1><p class="lead">{w.tagline ?? pkg.description}</p>
-      <div class="actions"><a class="button primary" href={path(`create-academy/?package=${pkg.id}`)}>Create your academy →</a><a class="button secondary" href={source(file)}>Read on GitHub ↗</a></div>
+      <h1>{pkg.name}</h1><p class="lead">{pkg.description}</p>
+      <div class="actions"><a class="button primary" href={path(`create-academy/?package=${pkg.id}`)}>Start this academy →</a><a class="button secondary" href={source(file)}>Read on GitHub ↗</a></div>
     </div>
-    {w.hero ? <div class="hero-art"><img src={w.hero} alt={`${pkg.name} package artwork`} width="960" height="360" fetchpriority="high" /></div> : <div class="terminal package-metadata"><div class="terminal-bar">EDUCATIONAL DOMAINS</div><ul class="chips">{pkg.domains.map(d=><li>{d.replaceAll('-',' ')}</li>)}</ul></div>}
+    {w.hero ? <picture class="hero-art package-hero-art">{mobileHero && <source media="(max-width: 590px)" srcset={mobileHero} width="780" height="610" />}<img src={w.hero} alt={`Illustration of the planned ${pkg.name} project journey`} width="1200" height="660" fetchpriority="high" /></picture> : <div class="terminal package-metadata"><div class="terminal-bar">EDUCATIONAL DOMAINS</div><ul class="chips">{pkg.domains.map(d=><li>{d.replaceAll('-',' ')}</li>)}</ul></div>}
   </div></section>
-  <div class="section surface"><div class="wrap doc-layout"><aside><nav aria-label="Package resources"><strong>Package resources</strong><a href="#initialize">Initialize</a>{Object.entries(pkg.entrypoints).map(([label,file])=><a href={source(`packages/${pkg.id}/${file}`)}>{label.replaceAll('_',' ')}</a>)}<a href={source(`packages/${pkg.id}/package.yaml`)}>Manifest ↗</a></nav></aside>
+  <div class="section surface"><div class="wrap doc-layout package-detail" data-package={pkg.id}>
     <article class="prose">
       {w.curriculum && !content.includes(w.curriculum.split(`/media/${pkg.id}/`)[1]) && <img src={w.curriculum} alt={`${pkg.name} curriculum visualization`} loading="lazy" />}
       <Fragment set:html={markdown(content,file,pkg)} />
-      <section id="initialize"><h2>Initialize this academy</h2><Prompt id="package-prompt" instruction={`Initialize my academy using the ${pkg.name} package (${pkg.id}).\nAssess my prerequisites, ask about my learning language and labs,\nand propose one mission without implementing it for me.`} /></section>
+      <section id="initialize"><h2>Initialize this academy</h2><Prompt id="package-prompt" instruction={`Initialize my academy using the ${pkg.name} package (${pkg.id}).\nAssess my prerequisites, ask about my learning language and labs,\nand propose one mission without implementing it for me. Wait for design acceptance and separate approval before writing records.`} /></section>
     </article>
+    <aside><nav aria-label="Package resources"><strong>Package resources</strong><a href="#initialize">Start here</a>{Object.entries(pkg.entrypoints).map(([label,file])=><a href={source(`packages/${pkg.id}/${file}`)}>{label.replaceAll('_',' ')}</a>)}<a href={source(`packages/${pkg.id}/package.yaml`)}>Manifest ↗</a></nav></aside>
   </div></div>
 </Site>

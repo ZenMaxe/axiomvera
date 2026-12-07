@@ -1,43 +1,52 @@
 ---
 import Site from '../layouts/Site.astro';
 import { packages } from '../lib/content';
-import { source, repo, path } from '../lib/site';
+import { path } from '../lib/site';
 import { steps } from '../lib/builder';
 const offers = packages.map(p=>({id:p.id,name:p.name,version:p.version,entrypoints:p.entrypoints}));
+const startingPoints = [
+  ['beginner', 'I’m getting started', 'Build foundations with small, guided exercises.'],
+  ['some experience', 'I already build software', 'Start from what you can already demonstrate.'],
+  ['experienced', 'I’m an experienced engineer', 'Spend more time on unfamiliar trade-offs.'],
+  ['not sure', 'Let my mentor decide', 'Use a short diagnostic to find a starting point.'],
+] as const;
+const scope = (id: string) => id === 'aether' ? '12 course units / 6 milestones' : '';
 const selects=(items:string[])=>items.map(item=>({value:item,label:item[0].toUpperCase()+item.slice(1)}));
 const groups=[
-  { title:'Your experience',intro:'Help the mentor pick a useful starting point. Self-report is not an assessment.', select:[['experience','Experience level',selects(['not sure','beginner','some experience','experienced'])]],fields:[['language','Learning language','English'],['skills','Existing skills (optional)','Languages, systems, tools, or work you can demonstrate'],['learning_style','Preferred learning style (optional)','For example: experiments, Socratic questions, reading'],['career','Career objectives (optional)','A role or capability you want to grow into']] },
-  { title:'Your learning goals',intro:'Choose a direction, not a deadline. The mentor can fill in gaps with you.',select:[['depth','Desired depth',selects(['let AI decide','foundations','working proficiency','deep systems understanding'])],['pace','Pace',selects(['flexible','steady','intensive','let AI decide'])]], fields:[['domains','Target domains (optional)','For example: data engineering or networking'],['technologies','Technologies (optional)','What you want to use or compare'],['time','Available learning time (optional)','For example: 3 hours a week'],['gaps','Interests and gaps (optional)','What you are curious about or struggle with']] },
+  { title:'Let’s find your starting point.',intro:'Your mentor will adapt the academy to your experience. This is a starting point, not an assessment.', select:[],fields:[['language','Learning language','English'],['skills','Existing skills (optional)','Go, SQL, unit tests'],['learning_style','Preferred learning style (optional)','Experiments or reading'],['career','Career objectives (optional)','Backend engineering']] },
+  { title:'Your learning goals',intro:'Choose a direction, not a deadline. The mentor can fill in gaps with you.',select:[['depth','Desired depth',selects(['let AI decide','foundations','working proficiency','deep systems understanding'])],['pace','Pace',selects(['flexible','steady','intensive','let AI decide'])]], fields:[['domains','Target domains (optional)','Networking or data engineering'],['technologies','Technologies (optional)','Go and PostgreSQL'],['time','Available learning time (optional)','3 hours a week'],['gaps','Interests and gaps (optional)','Debugging or systems design']] },
   { title:'Your academy and project',intro:'Start from a package, adapt it, or build a curriculum from scratch.',select:[],fields:[] },
-  { title:'Your laboratory',intro:'Describe only what you know. Remote access and repository hosting are independent choices.',select:[['lab','Lab strategy',selects(['not sure','local','remote','hybrid'])]], fields:[['os','Operating system (optional)','For example: macOS, Windows, Linux'],['architecture','CPU architecture (optional)','For example: ARM64 or x86-64'],['memory','Memory (optional)','For example: 8 GB'],['storage_space','Available storage (optional)','For example: 15 GB free'],['containers','Containers or Docker (optional)','Available, unavailable, or unknown'],['virtualization','Virtual machine support (optional)','Available, unavailable, or unknown'],['environment','Development environment (optional)','Terminal, editor or local constraints'],['cloud','Cloud availability (optional)','No account needed; say if already available'],['budget','Budget (optional)','Default: no paid resources without approval'],['network','Network restrictions (optional)','For example: offline; no downloads'],['tools','Existing tools (optional)','For example: Git and Go']] },
-  { title:'Your agents and repository',intro:'Choose how your AI can access files and where your private learning state will live.',select:[['mentor','Mentor',selects(['generic','ChatGPT','Codex','Claude Code'])],['agent','Coding assistant',selects(['generic','Codex','Claude Code','other'])],['access','Mentor access',[{value:'not sure',label:'Not sure'},{value:'local',label:'Local files and shell'},{value:'github',label:'GitHub repository access'},{value:'chat',label:'Chat only, no repository access'},{value:'remote',label:'Authorized remote lab access'}]],['storage','Repository storage',[{value:'local',label:'Local Git only'},{value:'remote',label:'Remote repository'},{value:'synced',label:'Local with synchronized remote'},{value:'let AI decide',label:'Let AI decide'}]],['checkout','Starting repository',[{value:'template',label:'New Axiomvera template copy'},{value:'existing',label:'Existing learner repository'},{value:'let AI decide',label:'Let AI decide'}]]],fields:[] },
+  { title:'Your laboratory',intro:'Not sure what tools you’ll need? Leave the setup undecided so your mentor can recommend a lab for your project.',select:[['lab','Lab strategy',selects(['not sure','local','remote','hybrid'])]], fields:[['os','Operating system (optional)','For example: macOS, Windows, Linux'],['architecture','CPU architecture (optional)','For example: ARM64 or x86-64'],['memory','Memory (optional)','For example: 8 GB'],['storage_space','Available storage (optional)','For example: 15 GB free'],['containers','Containers or Docker (optional)','Available, unavailable, or unknown'],['virtualization','Virtual machine support (optional)','Available, unavailable, or unknown'],['environment','Development environment (optional)','Terminal, editor or local constraints'],['cloud','Cloud availability (optional)','No account needed; say if already available'],['budget','Budget (optional)','Default: no paid resources without approval'],['network','Network restrictions (optional)','For example: offline; no downloads'],['tools','Existing tools (optional)','For example: Git and Go']] },
+  { title:'Your agents and repository',intro:'Choose how your mentor can read your files. Keep the defaults if you’re starting with a private local copy.',select:[['mentor','Mentor',selects(['generic','ChatGPT','Codex','Claude Code'])],['agent','Coding assistant',selects(['generic','Codex','Claude Code','other'])],['access','Mentor access',[{value:'not sure',label:'Not sure'},{value:'local',label:'Local files and shell'},{value:'github',label:'GitHub repository access'},{value:'chat',label:'Chat only, no repository access'},{value:'remote',label:'Authorized remote lab access'}]],['storage','Repository storage',[{value:'local',label:'Local Git only'},{value:'remote',label:'Remote repository'},{value:'synced',label:'Local with synchronized remote'},{value:'let AI decide',label:'Let AI decide'}]],['checkout','Starting repository',[{value:'template',label:'New Axiomvera template copy'},{value:'existing',label:'Existing learner repository'},{value:'let AI decide',label:'Let AI decide'}]]],fields:[] },
 ] as const;
 ---
 <Site title="Create your academy" description="Build a private, local configuration and personalized AI bootstrap prompt in six steps.">
-  <section class="page-head builder-head" data-enter><div class="wrap"><p class="eyebrow">ACADEMY BUILDER / v0.1</p><h1>Create your academy.</h1><p class="lead">Six short steps produce a configuration and a prompt for your mentor. No AI or Git operations run here. Answers stay in this tab unless you save, copy, download, or share them.</p></div></section>
+  <section class="page-head builder-head" data-enter><div class="wrap"><p class="eyebrow">ACADEMY BUILDER / v0.1</p><h1>Create your academy.</h1><p class="lead">Choose a direction, then take your prompt to the AI mentor you use. Nothing is initialized here.</p></div></section>
   <section class="section surface"><div class="wrap builder-shell">
-    <noscript><p>The interactive builder needs JavaScript. You can still <a href={source('prompts/BOOTSTRAP.md')}>use the plain bootstrap prompt</a>.</p></noscript>
+    <noscript><p>The interactive builder needs JavaScript. You can still <a href={path('docs/bootstrap/')}>use the plain bootstrap prompt</a>.</p></noscript>
     <form id="builder" autocomplete="off" novalidate hidden>
       <script type="application/json" id="offers" set:html={JSON.stringify(offers).replaceAll('<','\\u003c')}></script>
       <nav aria-label="Onboarding progress"><ol class="builder-progress">{steps.map((step,i)=><li><button type="button" data-jump={i+1}><span>{i+1}</span>{step}</button></li>)}</ol></nav>
       <p class="eyebrow" id="step-status" aria-live="polite"></p>
       {groups.map((group,i)=><section data-step={i+1} hidden>
         <h2 tabindex="-1">{group.title}</h2><p class="muted">{group.intro}</p>
+        {i===0 && <fieldset class="experience-options"><legend>Experience level</legend><div class="experience-grid">{startingPoints.map(([value,label,tip])=><label class="experience-choice"><input type="radio" name="experience" value={value} /><span><strong>{label}</strong><small>{tip}</small></span></label>)}</div></fieldset>}
         <div class="fields">
           {group.select.map(([name,label,options])=><label>{label}<select name={name}>{options.map(option=><option value={option.value}>{option.label}</option>)}</select></label>)}
-          {group.fields.filter(([name])=>i!==3||name==='os').map(([name,label,hint])=><label>{label}<input type="text" name={name} maxlength={name==='language'?80:1000} placeholder={hint} required={name==='language'} /></label>)}
+          {group.fields.filter(([name])=>(i!==3||name==='os')&&(i!==0||name==='language'||name==='skills')).map(([name,label,hint])=><label>{label}<input type="text" name={name} maxlength={name==='language'?80:1000} placeholder={hint} required={name==='language'} /></label>)}
         </div>
+        {i===0 && <details><summary>Optional learning preferences</summary><div class="fields">{group.fields.filter(([name])=>name==='learning_style'||name==='career').map(([name,label,hint])=><label>{label}<input type="text" name={name} maxlength="1000" placeholder={hint} /></label>)}</div></details>}
         {i===2 && <>
-          <fieldset><legend>Starting path</legend><div class="choice-row">
+          <fieldset><legend>Starting path</legend><p class="muted small">Use a package to keep its goals and project. Adapt one to change what you’ll learn or build.</p><div class="choice-row">
             <label><input type="radio" name="mode" value="custom" /> Custom academy</label>
             <label><input type="radio" name="mode" value="package" /> Use a package</label>
             <label><input type="radio" name="mode" value="adapt" /> Adapt a package</label>
           </div></fieldset>
           <fieldset data-packages hidden><legend>Available packages</legend>
-            <div class="wizard-packages">{packages.map(pkg=><label class="wizard-package"><input type="radio" name="package_id" value={pkg.id} />{pkg.website.cover && <img src={pkg.website.cover} alt="" width="1280" height="480" loading="lazy" />}<strong>{pkg.name}</strong><span>v{pkg.version} / {pkg.status}</span></label>)}</div>
+            <div class="wizard-packages">{packages.map(pkg=><label class="wizard-package"><span class="package-choice-name"><input type="radio" name="package_id" value={pkg.id} aria-label={pkg.name} /><strong>{pkg.name}</strong></span>{(pkg.website.hero ?? pkg.website.cover) && <img src={pkg.website.hero ?? pkg.website.cover} alt="" width="1280" height="480" loading="lazy" />}<span class="package-choice-narrative">{pkg.description}</span><span>{scope(pkg.id)}{scope(pkg.id) && ' · '}v{pkg.version} / {pkg.status}</span><span>For {pkg.audience.map(item=>item.replaceAll('-',' ')).join(', ')}.</span></label>)}</div>
             {packages.length===0 && <p>No public packages available. Select Custom academy.</p>}
           </fieldset>
-          <div class="fields"><label>Project scenario<select name="scenario"><option value="generate">Let AI decide / generate from scratch</option><option value="package">Use the package project</option><option value="adapt">Adapt an existing project</option><option value="own">Use my own scenario</option></select></label>
+          <div class="fields"><label>Project scenario<select name="scenario"><option value="generate">Ask my mentor to propose a project</option><option value="package">Use the package project</option><option value="adapt">Adapt an existing project</option><option value="own">Use my own scenario</option></select></label>
           <label data-project-notes hidden>Project details<textarea name="scenario_notes" maxlength="1000" rows="3" placeholder="Describe the problem and constraints. No personal or employer details."></textarea></label></div>
         </>}
         {i===3 && <>
@@ -47,16 +56,20 @@ const groups=[
           </div></details>
         </>}
       </section>)}
-      <section data-step="6" hidden><h2 tabindex="-1">Review and export</h2><p class="muted">Edit any step before sharing. “Not initialized” means no repository, lab, or assessment has been created.</p>
-        <dl id="builder-summary" class="summary"></dl>
-        <h3>Next: open your private template copy in your mentor tool</h3><p id="agent-setup"></p><p><a href={path('docs/integrations/')}>Read the AI integration guides</a>.</p>
-        <p>Copy and paste the prompt below. It already includes your answers. Your mentor proposes a plan using them and asks only for missing essentials or diagnostic evidence. The JSON is optional if you want to save or re-import your answers.</p>
-        <p>Use a personal copy of <a href={repo}>the Axiomvera template repository ↗</a>. If the public template is not yet available, use an approved local copy and exclude its <code>.git</code> directory when initializing a new learner repository. <a href={path('getting-started/')}>Follow the setup guide</a>.</p>
-        <div class="output-actions"><button type="button" class="button primary" id="copy-bootstrap">Copy bootstrap prompt</button><button type="button" class="button secondary" id="export-config">Download JSON configuration</button></div>
-        <label for="bootstrap-output">Personalized prompt</label><textarea id="bootstrap-output" readonly rows="10"></textarea>
-        <details><summary>Inspect structured configuration</summary><pre id="json-output"></pre></details>
+      <section data-step="6" hidden><h2 tabindex="-1">Your academy configuration is ready.</h2><p class="muted">Ready to begin with your AI mentor. Your academy has not been initialized yet.</p>
+        <div id="completion-summary" class="completion-summary"><div class="completion-identity"><p class="eyebrow">Your starting point</p><p id="completion-path" class="frame-title"></p>{packages.map(pkg=><div data-completion-package={pkg.id} hidden>{pkg.website.logo && <img src={pkg.website.logo} width="42" height="42" alt="" />}<span>{scope(pkg.id)}{scope(pkg.id) && ' · '}{pkg.status}</span></div>)}</div><dl id="completion-facts"></dl></div>
+        <section class="mentor-handoff" aria-labelledby="handoff-heading"><h3 id="handoff-heading">Start a session with your mentor</h3>
+          <div class="output-actions"><button type="button" class="button primary" id="copy-bootstrap">Copy bootstrap prompt</button><button type="button" class="button secondary" id="export-config">Download configuration</button></div>
+          <div id="handoff-status"></div>
+          <ol class="number-list"><li id="new-copy"><a href={path('getting-started/#private-copy')} target="_blank" rel="noopener" aria-describedby="handoff-link-note">Get your private copy</a> of Axiomvera if you don’t have one.</li><li id="existing-copy" hidden>Keep using your existing learner repository. You don’t need to make another copy.</li><li><span id="agent-setup"></span> <a href={path('docs/integrations/')} target="_blank" rel="noopener" aria-describedby="handoff-link-note">Read the AI integration guides</a>.</li><li>Copy the prompt into that session. It includes your answers; the mentor will pick up from there.</li></ol>
+
+          <p id="handoff-link-note" class="muted small">Setup links open in a new tab. Download JSON only if you want to reuse your answers.</p>
+        </section>
+        <details><summary>Review your answers</summary><dl id="builder-summary" class="summary"></dl></details>
+        <details id="prompt-details"><summary>Inspect full bootstrap prompt</summary><label class="visually-hidden" for="bootstrap-output">Bootstrap prompt</label><textarea id="bootstrap-output" readonly rows="8"></textarea></details>
+        <details><summary>Inspect structured configuration</summary><button type="button" class="button secondary" id="copy-json">Copy configuration JSON</button><span id="json-notice" class="muted small" role="status"></span><pre id="json-output" tabindex="0" aria-label="Configuration JSON"></pre></details>
       </section>
-      <p id="builder-error" class="error" role="alert" hidden></p><p id="builder-notice" role="status" class="muted"></p>
+      <p id="builder-error" class="error" role="alert" hidden></p><div id="draft-status"><p id="builder-notice" role="status" class="muted"></p></div>
       <div class="builder-controls"><button type="button" id="previous" class="button secondary">Previous</button><button type="submit" id="next" class="button primary">Next step →</button></div>
       <div class="draft-controls"><label><input type="checkbox" id="save-draft" /> Save draft in this browser</label><label class="import-config">Import JSON configuration<input type="file" id="import-config" accept=".json,application/json" /></label><button type="button" id="reset-draft" class="button secondary">Reset answers and draft</button></div>
       <p class="muted small">Do not enter credentials, tokens, private keys, internal URLs, or employer details. Drafts are stored on this device only if you opt in.</p>
@@ -75,14 +88,15 @@ const field=<T extends HTMLElement=HTMLElement>(selector:string)=>form.querySele
 const save=field<HTMLInputElement>('#save-draft');
 const error=field('#builder-error'), notice=field('#builder-notice');
 const next=field<HTMLButtonElement>('#next'), previous=field<HTMLButtonElement>('#previous');
-const radios=new Set(['mode','package_id']);
+const radios=new Set(['mode','package_id','experience']);
 const panels=Array.from(form.querySelectorAll<HTMLElement>('[data-step]'));
 let data:Answers={...initial}, step=1, furthest=1;
-let stalePackage=false;
+let stalePackage=false, scenarioChosen=false;
 try {
   const saved=localStorage.getItem(key);
   if(saved){
     const draft=JSON.parse(saved);
+    scenarioChosen=draft.scenarioChosen ?? typeof draft.answers?.scenario==='string';
     for(const k of Object.keys(initial) as (keyof Answers)[])if(typeof draft.answers?.[k]==='string')data[k]=draft.answers[k].slice(0,1000);
     save.checked=true;
     stalePackage=!choice && data.mode!=='custom' && !offers.some(p=>p.id===data.package_id&&p.version===draft.packageVersion);
@@ -115,7 +129,7 @@ function persist(){
       return false;
     }
     const packageVersion=offers.find(p=>p.id===data.package_id)?.version ?? null;
-    localStorage.setItem(key,JSON.stringify({answers:data,step,furthest,packageVersion}));
+    localStorage.setItem(key,JSON.stringify({answers:data,step,furthest,packageVersion,scenarioChosen}));
     return true;
   } catch {notice.textContent='Browser storage is unavailable. You can still copy or download.';return false;}
 }
@@ -123,9 +137,10 @@ function show(target:number,focus=true){
   step=target; panels.forEach((p,i)=>{p.hidden=i+1!==step;});
   field('#step-status').textContent=`Step ${step} of ${steps.length} / ${steps[step-1]}`;
   form.querySelectorAll<HTMLButtonElement>('[data-jump]').forEach(button=>{
-    const n=Number(button.dataset.jump);button.disabled=n>furthest; if(n===step)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
+    const n=Number(button.dataset.jump);button.dataset.done=String(n<step);button.disabled=n>furthest; if(n===step)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
   });
   previous.disabled=step===1; next.hidden=step===6;error.hidden=true;
+  field(step===6?'#handoff-status':'#draft-status').append(notice);
   if(step===6)review();
   if(focus)panels[step-1].querySelector('h2')?.focus();
   persist();
@@ -143,14 +158,39 @@ function review(){
   const pkg=offers.find(p=>p.id===config.academy.package?.id);
   const academy=pkg?`${data.mode==='adapt'?'Adapt':'Use'} ${pkg.name} v${pkg.version}`:'Build a custom academy';
   const summary=field('#builder-summary');summary.replaceChildren();
-  const rows: [string, string][]=[['Experience',data.experience],['Skills',data.skills||'Not yet described'],['Learning language',data.language],['Learning preferences',data.learning_style||'Ask the mentor'],['Goals and interests',[data.domains,data.technologies,data.gaps,data.career].filter(Boolean).join(' · ')||'Explore with mentor'],['Depth / pace',[data.depth,data.pace,data.time].filter(Boolean).join(' · ')],['Academy',academy],['Scenario',[data.scenario,config.scenario.notes].filter(Boolean).join(' · ')],['Lab',[data.lab,data.os,data.architecture,data.memory,data.storage_space,data.tools,config.laboratory.remote_availability].filter(Boolean).join(' · ')],['Agents',`${data.mentor} mentor / ${data.agent} lab assistant`],['Repository',`${data.storage} / ${data.checkout}`],['Status','Not initialized; no assessment performed']];
-  rows.forEach(([label,value])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;summary.append(dt,dd);});
+  const rows: [string, string][]=[['Experience',data.experience],['Skills',data.skills||'Not yet described'],['Learning language',data.language],['Learning preferences',data.learning_style||'Ask the mentor'],['Goals and interests',[data.domains,data.technologies,data.gaps,data.career].filter(Boolean).join(' · ')||'Explore with mentor'],['Depth / pace',[data.depth,data.pace,data.time].filter(Boolean).join(' · ')],['Academy',academy],['Scenario',[field<HTMLSelectElement>('[name="scenario"]').selectedOptions[0]?.textContent,config.scenario.notes].filter(Boolean).join(' · ')],['Lab',[data.lab,data.os,data.architecture,data.memory,data.storage_space,data.tools,config.laboratory.remote_availability].filter(Boolean).join(' · ')],['Agents',`${data.mentor} mentor / ${data.agent} lab assistant`],['Repository',`${data.storage} / ${data.checkout}`],['Status','Not initialized; no assessment performed']];
+  const fill=(target:HTMLElement, entries:[string,string][])=>{
+    target.replaceChildren();
+    for(const [label,value] of entries){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;target.append(dt,dd);}
+  };
+  fill(summary,rows);
+  field('#completion-path').textContent=academy;
+  form.querySelectorAll<HTMLElement>('[data-completion-package]').forEach(node=>{node.hidden=node.dataset.completionPackage!==pkg?.id;});
+  fill(field('#completion-facts'),[['Project',field<HTMLSelectElement>('[name="scenario"]').selectedOptions[0]?.textContent??'Plan with your mentor'],['Language',data.language],['Mentor',data.mentor==='generic'?'Your chosen AI tool':data.mentor],['Pace',data.pace==='let AI decide'?'Plan with your mentor':data.pace],['Lab',data.lab==='not sure'?'Plan with your mentor':data.lab]]);
+  field('#new-copy').hidden=data.checkout==='existing';
+  field('#existing-copy').hidden=data.checkout!=='existing';
   field('#agent-setup').textContent=plan.instruction;
   const output=field<HTMLTextAreaElement>('#bootstrap-output');
   output.value=prompt;output.setSelectionRange(0,0);output.scrollTop=0;
-  field('#json-output').textContent=JSON.stringify(config,null,2);
+  const json=field('#json-output');json.replaceChildren();
+  for(const [index,line] of JSON.stringify(config,null,2).split('\n').entries()){
+    if(index)json.append('\n');
+    const parts=line.match(/^(\s*)("[^"]+")(\s*:\s*)(.*)$/);
+    if(!parts){json.append(line);continue;}
+    const key=document.createElement('span'),value=document.createElement('span');
+    key.className='json-key';key.textContent=parts[2];value.className='json-value';value.textContent=parts[4];
+    json.append(parts[1],key,parts[3],value);
+  }
 }
-form.addEventListener('input',()=>{read();conditional();persist();});
+form.addEventListener('input',event=>{
+  const target=event.target as HTMLInputElement | HTMLSelectElement;
+  if(target.name==='scenario')scenarioChosen=true;
+  read();
+  if(target.name==='mode' && data.mode==='package' && !scenarioChosen && data.scenario==='generate'){
+    data.scenario='package';field<HTMLSelectElement>('[name="scenario"]').value='package';
+  }
+  conditional();persist();
+});
 form.addEventListener('change',()=>{read();conditional();persist();});
 form.addEventListener('submit',event=>{event.preventDefault();read();const e=validate(data,offers,step===5?6:step);if(e){issue(e);return;}if(step<6){furthest=Math.max(furthest,step+1);show(step+1);}});
 form.querySelectorAll<HTMLButtonElement>('[data-jump]').forEach(b=>b.addEventListener('click',()=>{read();const n=Number(b.dataset.jump);if(n>step){const e=validate(data,offers,step);if(e){issue(e);return;}}show(n);}));
@@ -158,18 +198,23 @@ previous.addEventListener('click',()=>{read();if(step>1)show(step-1);});
 save.addEventListener('change',()=>{if(!save.checked){try{localStorage.removeItem(key);}catch{} notice.textContent='Draft no longer saved.';}else if(persist()){notice.textContent='Draft saving enabled on this device.';}});
 field('#reset-draft').addEventListener('click',()=>{
   if(!window.confirm('Reset your current answers and clear any saved draft?'))return;
-  try{localStorage.removeItem(key);}catch{}save.checked=false;data={...initial};furthest=1;restore();conditional();show(1);notice.textContent='Answers reset and draft cleared.';
+  try{localStorage.removeItem(key);}catch{}save.checked=false;data={...initial};scenarioChosen=false;furthest=1;restore();conditional();show(1);notice.textContent='Answers reset and draft cleared.';
 });
 field<HTMLInputElement>('#import-config').addEventListener('change',async event=>{
   const input=event.currentTarget as HTMLInputElement;
   const file=input.files?.[0];if(!file)return;
   try {
     if(file.size>65_536)throw new Error('Choose a configuration file smaller than 64 KiB.');
-    data=importConfiguration(await file.text(),offers);furthest=6;restore();conditional();show(6);notice.textContent='Configuration imported. Your academy is not initialized.';
+    data=importConfiguration(await file.text(),offers);scenarioChosen=true;furthest=6;restore();conditional();show(6);notice.textContent='Configuration imported. Your academy is not initialized.';
   } catch(e){notice.textContent=e instanceof Error?e.message:'Could not import configuration.';}
   finally{input.value='';}
 });
-field('#copy-bootstrap').addEventListener('click',async()=>{const output=field<HTMLTextAreaElement>('#bootstrap-output');try{await navigator.clipboard.writeText(output.value);notice.textContent='Bootstrap prompt copied.';}catch{output.focus();output.select();notice.textContent='Clipboard unavailable. Use your keyboard or touch menu to copy the selection.';}});
+field('#copy-bootstrap').addEventListener('click',async()=>{const output=field<HTMLTextAreaElement>('#bootstrap-output');try{await navigator.clipboard.writeText(output.value);notice.textContent='Bootstrap prompt copied.';}catch{field<HTMLDetailsElement>('#prompt-details').open=true;output.focus();output.select();notice.textContent='Clipboard unavailable. Use your keyboard or touch menu to copy the selection.';}});
+field('#copy-json').addEventListener('click',async()=>{
+  const json=field('#json-output'), feedback=field('#json-notice');
+  try{await navigator.clipboard.writeText(json.textContent??'');feedback.textContent='Configuration JSON copied.';}
+  catch{const selection=window.getSelection();const range=document.createRange();range.selectNodeContents(json);json.focus();selection?.removeAllRanges();selection?.addRange(range);feedback.textContent='Clipboard unavailable. Copy the selected JSON or download it.';}
+});
 field('#export-config').addEventListener('click',()=>{const blob=new Blob([field('#json-output').textContent+'\n'],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='axiomvera-academy.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notice.textContent='Configuration prepared for download.';});
 restore();conditional();form.hidden=false;show(step,false);
 </script>

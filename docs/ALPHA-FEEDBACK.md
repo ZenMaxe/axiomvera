@@ -1,6 +1,6 @@
 # Experimental alpha feedback
 
-Until publication is approved, use a private channel agreed with the maintainer. Once a repository is published and issues are enabled, pick Bug report, Educational quality feedback, Package proposal, or User experience feedback from its issue chooser. For security and conduct, use the verified private channels in the project policies instead. Never post credentials or private learning records.
+The alpha is public, but Issues are currently disabled. For general feedback, use a private channel agreed with a maintainer if one is available. If Issues open later, pick Bug report, Educational quality feedback, Package proposal, or User experience feedback from its issue chooser. For security and conduct, use the verified private channels in the project policies instead. Never post credentials or private learning records.
 
 ## Optional learner pilot
 

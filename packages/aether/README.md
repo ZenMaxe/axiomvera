@@ -1,21 +1,33 @@
 # Aether Engineering Academy
 
-![Aether hero: a teal parcel suspended over a geometric dispatch grid](assets/hero.svg)
+![Aether’s planned journey: a Go terminal feeds a parcel service, with storage, dispatch workers and a separate recovery region](assets/banner.svg)
 
 **From first principles to distributed systems.**  
 An official Axiomvera package · **v0.1.0** · **Experimental**
 
 The package supplies a starting curriculum, not an AI service or a promise of mastery. Your chosen agent assesses prerequisites and adapts the design; better learning outcomes have not been established.
 
-[Start Aether](#getting-started) · [Explore the 12 course units](#curriculum) · [See the six milestones](#learning-journey)
+[Open the Aether Builder](https://zenmaxe.github.io/axiomvera/create-academy/?package=aether) · [Start without the Builder](#getting-started) · [Explore the 12 course units](#curriculum) · [See the six milestones](#learning-journey) · [See the product walkthrough](../../docs/demo/walkthrough.mp4)
 
 ## Why Aether?
 
-You can learn Go syntax without learning how a service behaves under load, or follow a Kubernetes tutorial without knowing what your service needs from an orchestrator. Aether keeps you on **one project** long enough to make those decisions yourself. Build the first useful behavior, find its limits, then introduce the next technology only when it solves an observed problem.
+You can learn Go syntax without learning how a service behaves under load, or follow a Kubernetes tutorial without knowing what your service needs from an orchestrator. Aether keeps you on **one project** long enough to make those decisions yourself. Build a small Go program, then grow it into a distributed system whose behavior you can explain, measure, defend and operate in a bounded lab.
 
 ## Who it’s for
 
 Software and backend engineers who want deeper systems judgment. If you already design service APIs, demonstrate that experience and focus on Go and infrastructure. If you’re newer, start with a small validation exercise and build confidence before writing a CLI. [Entry checks and bridges](PREREQUISITES.md) cover local tooling, programming and test reasoning. You need a Go environment for practical Go work; later labs use disposable local infrastructure or explicit simulations.
+
+## What you’ll build
+
+Start with a quote small enough to test on your laptop. Each new boundary gives you a question to answer: what should survive a restart, which work can move off the request path, and how much can you recover when a region is unreachable? The sequence shows **planned targets**, not completed deployments.
+
+![Three planned architecture snapshots: local quote, persistent HTTP service, then event-driven dispatch and regional simulation](assets/project-evolution.svg)
+
+1. **Local quote:** test the input and pricing contract in a Go CLI.
+2. **Durable service:** add HTTP and SQL, then check what survives a restart.
+3. **Distributed dispatch:** replay durable events and explain recovery limits in a regional simulation.
+
+[Project narrative and constraints](PROJECT_SCENARIO.md)
 
 ## What you’ll learn
 
@@ -29,14 +41,6 @@ Software and backend engineers who want deeper systems judgment. If you already 
 - **Security:** threat models, permissions and verified defensive controls.
 
 Technology used or referenced: **Go** · **Linux** · **PostgreSQL** · **Kafka** · **Kubernetes** · **OpenTelemetry**. Tool selection and depth vary by facility and mission; paid cloud is not required.
-
-## What you’ll build
-
-Start with a local parcel quote. Grow it into a delivery and dispatch platform whose behavior you can explain at each boundary: valid inputs, durable state, retry handling, and recovery. Later designs and milestones are **planned learning targets**, not completed deployments.
-
-![Three planned architecture snapshots: local quote, persistent HTTP service, then event-driven dispatch and regional simulation](assets/project-evolution.svg)
-
-[Project narrative and constraints](PROJECT_SCENARIO.md)
 
 ## Curriculum
 
@@ -61,12 +65,12 @@ Start with a local parcel quote. Grow it into a delivery and dispatch platform w
 
 ![Six planned milestones from tested CLI through regional recovery simulation](assets/learning-journey.svg)
 
-1. **CLI:** validate and test a local domain model.
+1. **Tested CLI:** validate and test a local domain model.
 2. **HTTP and SQL:** make that model accessible and durable.
 3. **Scalable service:** measure constraints before changing architecture.
-4. **Event-driven workflow:** add async dispatch when decoupling pays for itself.
-5. **Kubernetes operations lab:** practice observable deployment, rollback and bounded failure.
-6. **Multi-region simulation:** test what happens when parts of the system cannot communicate and explain the recovery limits.
+4. **Event-driven workflows:** add async dispatch when decoupling pays for itself.
+5. **Kubernetes operations laboratory:** practice observable deployment, rollback and bounded failure.
+6. **Simulated multi-region recovery:** test what happens when parts of the system cannot communicate and explain the recovery limits.
 
 [Milestone evidence](CURRICULUM.md#milestones) · [Recommended references](REFERENCES.md)
 
@@ -89,16 +93,16 @@ Aim to write and test a Go service, defend its service and data boundaries, inte
 
 ## Getting started
 
-Open a learner-owned Axiomvera repository with your mentor, then paste:
+Make a private copy of the [Axiomvera template](https://github.com/ZenMaxe/axiomvera). Open it in your AI tool. Use the [Aether Builder](https://zenmaxe.github.io/axiomvera/create-academy/?package=aether) for a preselected prompt, or paste:
 
 ```text
 Initialize my academy using the Aether package. Assess what I already know,
 ask about my language and lab constraints, and propose one first mission.
-Do not implement it for me. Save the approved plan in my academy records.
+Do not implement it for me or write records before separate approval.
 ```
 
-Review your proposed curriculum, check what the mentor could actually assess, and start from [your next mission](../../academy/NEXT_MISSION.md). Use the [resume prompt](../../prompts/RESUME_SESSION.md) for your next session. [Package initialization details](../README.md#initialize-from-a-package).
+Review your proposed curriculum, check what the mentor could actually assess, and start only when `academy/NEXT_MISSION.md` in your private copy contains a ready action. Use the [resume prompt](../../prompts/RESUME_SESSION.md) for your next session. [Package initialization details](../README.md#initialize-from-a-package).
 
 ## Basis and scope
 
-Domain coverage and milestone shape are based on the [Aether reference repository](https://github.com/ZenMaxe/aether-academy) inspected at `e02f71a8e2018fb3f8d4747d2c2528614cae200f`. This package is newly written. It imports no source Git history, solutions, learner records or reference wording. The dependency map and bridge are packaging decisions, not claims about the source learner’s progression. See [licensing status](../../LICENSE) before redistribution.
+Domain coverage and milestone shape are based on the [Aether reference repository](https://github.com/ZenMaxe/aether-academy) inspected at `e02f71a8e2018fb3f8d4747d2c2528614cae200f`. This package is newly written. It imports no source Git history, solutions, learner records or reference wording. The dependency map and bridge are packaging decisions, not claims about the source learner’s progression. See the [repository license](../../LICENSE).

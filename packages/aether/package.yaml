@@ -4,7 +4,7 @@ id: aether
 name: Aether Engineering Academy
 version: "0.1.0"
 status: experimental
-description: Evolve a parcel delivery and dispatch platform to learn backend, infrastructure and distributed systems.
+description: Build one parcel-dispatch project, from a tested Go CLI to event-driven services and simulated regional recovery.
 domains: [backend-engineering, systems-engineering, distributed-systems, cloud-native, sre]
 target_audience: [backend-engineers, software-engineers]
 default_language: en
@@ -29,6 +29,8 @@ website:
   cover: assets/cover.png
   curriculum: assets/curriculum.svg
   assets:
+    - assets/hero-mobile.svg
+    - assets/social-preview.png
     - assets/features/domains.svg
     - assets/learning-journey.svg
     - assets/project-evolution.svg

@@ -1,28 +1,22 @@
 # Axiomvera
 
-![Axiomvera AV monogram on a midnight engineering grid](assets/branding/banner.svg)
+Axiomvera is an open-source framework for personal AI-assisted academies.
 
-**Build knowledge. Engineer mastery.**
+![Axiomvera monogram on a navy engineering grid](assets/branding/banner.svg)
 
-![v0.1.0-alpha · Markdown-first · No mandatory runtime](assets/branding/status.svg)
+**Bring your own AI. Own your learning.** Pick something worth building, bring your own AI mentor, and keep a learning record that survives a new session. Your mentor helps plan the route and review evidence; you write the code and explain what happened.
 
-An experimental framework for building personal AI-powered academies.
-
-Build a project-based academy with an AI mentor and a coding agent. Chat sessions forget context; generic courses seldom adapt to what you can already demonstrate. This template keeps your curriculum, decisions, evidence and next action in files you own.
-
-**v0.1.0-alpha · Experimental.** See [license terms](LICENSE). No runtime, CLI, account, paid subscription, database or cloud infrastructure is required by the framework. An AI tool is needed for AI-assisted sessions; a learner can also use the documents directly.
+[Visit the site](https://zenmaxe.github.io/axiomvera/) · [Open the Academy Builder](https://zenmaxe.github.io/axiomvera/create-academy/) · [Explore Aether](https://zenmaxe.github.io/axiomvera/packages/aether/)
 
 ## Quick start
 
-Use the [Academy Builder](website/README.md) to prepare a private configuration and a copyable prompt, or start directly with the Markdown workflow below. The website is optional.
+1. On GitHub, choose **Use this template → Create a new repository**. Set it to **Private**. For local-only use, download the source from the [alpha release](https://github.com/ZenMaxe/axiomvera/releases/tag/v0.1.1-alpha) and start a fresh Git repository.
+2. Open your copy with your AI tool. Use the [Builder](https://zenmaxe.github.io/axiomvera/create-academy/) to prepare instructions, or paste the [plain bootstrap prompt](prompts/BOOTSTRAP.md). Choose **Aether** for a guided engineering project or **Custom** for your own goal. The optional JSON stores answers; neither export initializes an academy.
+3. Review the proposed design. Approve file writes separately, then follow [your next mission](academy/NEXT_MISSION.md) when it contains a ready action. Use the [resume prompt](prompts/RESUME_SESSION.md) to return in a fresh session. If your agent can’t access files, use the [chat-only setup](integrations/GENERIC_AI_AGENT.md).
 
-1. Once released as a GitHub template, choose **Use this template → Create a new repository**. For this local draft, copy the contents of the local `axiomvera` directory, excluding `.git` and ignored build/dependency folders, into a fresh private/local repository instead. Don't add personal learning state to the upstream template.
-2. Open your copy with your preferred tool. See [ChatGPT](integrations/CHATGPT.md), [Codex](integrations/CODEX.md), or [generic agents](integrations/GENERIC_AI_AGENT.md).
-3. Copy the [bootstrap prompt](prompts/BOOTSTRAP.md) and choose a mode:
-   - **Custom Academy:** start from your goals and a project you supply or co-design with the mentor.
-   - **Package-based Academy:** say “Initialize my academy using the Aether package,” or pick from the [Axiomvera Packages catalog](packages/INDEX.md). A package gives you a versioned starting point, not a prescribed pace.
-4. Review the proposed design and give separate approval before initialization. With a chat-only tool, provide privately reviewed file excerpts and apply file-labeled updates yourself. Start from [next mission](academy/NEXT_MISSION.md) only when it names a ready action; otherwise resolve the recorded blocker.
-5. Save reviewed records in your repository. Later, copy the [resume prompt](prompts/RESUME_SESSION.md) into a fresh session; no need to redo onboarding.
+[![Academy Builder review, showing private-copy instructions and separate prompt and JSON actions](docs/demo/review.webp)](docs/demo/README.md)
+
+[Watch the 17-second Builder demo](docs/demo/onboarding.mp4) · [Watch the product walkthrough](docs/demo/walkthrough.mp4)
 
 ## Architecture
 
@@ -79,8 +73,21 @@ Ask me about my goals, existing skills, and available time, then propose
 one small project and first mission. Keep the implementation mine.
 ```
 
+## What the benchmark showed
+
+Two independent reviewers scored 16 designs across eight matched profiles. Axiomvera compared with a strong standalone prompt:
+
+| Design criterion | Standalone | Axiomvera |
+| --- | ---: | ---: |
+| Explicit prerequisites | 4/8 | 8/8 |
+| Complete mentor recovery plan | 0/8 | 4/8 |
+| Feasible first action | 8/8 | 8/8 |
+| All benchmark criteria demonstrated | 0/8 | 4/8 |
+
+All nine gains were **Unverified → Pass**. Curriculum depth and advanced progression tied, and Axiomvera prompts were about **68% longer** before framework reads. [Read the methodology and limitations](docs/validation/benchmark-v1/RESULTS.md).
+
 ## Limits and contributing
 
-The Builder generates configuration and bootstrap instructions only. Your AI agent does the reasoning, and educational quality depends partly on its capabilities. Better learning outcomes have not been established. See the [controlled benchmark](docs/validation/benchmark-v1/RESULTS.md) and [help and feedback](docs/ALPHA-FEEDBACK.md).
+Axiomvera is an experimental alpha, not proof of better learning outcomes. Your AI agent performs the reasoning; verify its claims and file changes yourself. The website is optional, and the framework needs no account, cloud service, or mandatory runtime. Keep learner records private and follow the [safety guide](framework/SAFETY.md).
 
-Protocols guide AI behavior; they are not an automated learning engine or enforcement layer. Verify claims and file changes yourself. Local learning state is sensitive: use a private repository and follow [safety and publication](framework/SAFETY.md). Follow [contribution guidelines](CONTRIBUTING.md) and [brand guidelines](BRAND.md) and the [package authoring guide](packages/AUTHORING.md). See [validation](VALIDATION.md) and [release checklist and roadmap](RELEASE.md) for what was checked and what remains.
+Try a learning path, report a confusing handoff, or propose a package. Start with the [feedback guide](docs/ALPHA-FEEDBACK.md), [contribution guide](CONTRIBUTING.md), or [security policy](SECURITY.md). Licensed under [Apache-2.0](LICENSE).

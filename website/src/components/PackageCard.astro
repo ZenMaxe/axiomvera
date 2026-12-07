@@ -5,14 +5,14 @@ const { pkg } = Astro.props as {pkg:AcademyPackage};
 const art = pkg.website.cover ?? pkg.website.hero;
 ---
 <article class="package-card" style={`--package-accent:${pkg.website.accent};--package-dark:${pkg.website.dark};--package-light:${pkg.website.light}`}>
-  <a class="package-art" href={path(`packages/${pkg.id}/`)} aria-label={`Explore ${pkg.name}`}>
+  <div class="package-art">
     {art ? <img src={art} width="1280" height="480" loading="lazy" decoding="async" alt="" /> : <span aria-hidden="true">{pkg.name}</span>}
-  </a>
+  </div>
   <div class="card-copy">
-    <div class="card-title">{pkg.website.logo && <img src={pkg.website.logo} alt="" width="48" height="48" loading="lazy" />}<h3><a href={path(`packages/${pkg.id}/`)}>{pkg.name}</a></h3></div>
+    <div class="card-title">{pkg.website.logo && <img src={pkg.website.logo} alt="" width="48" height="48" loading="lazy" />}<h3><a href={path(`packages/${pkg.id}/`)}>{pkg.name} <span aria-hidden="true">→</span></a></h3></div>
     <p>{pkg.description}</p>
     <p class="muted">For {pkg.audience.map(x=>x.replaceAll('-',' ')).join(', ')}.</p>
     <ul class="chips" aria-label="Learning domains">{pkg.domains.map(d=><li>{d.replaceAll('-',' ')}</li>)}</ul>
-    <div class="card-foot"><span class="eyebrow">v{pkg.version} / {pkg.status}</span><a href={path(`packages/${pkg.id}/`)}>View package <span aria-hidden="true">→</span></a></div>
+    <div class="card-foot"><span class="eyebrow">v{pkg.version} / {pkg.status}</span></div>
   </div>
 </article>

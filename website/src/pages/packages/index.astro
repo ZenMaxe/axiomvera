@@ -5,7 +5,7 @@ import { packages } from '../../lib/content';
 import { path } from '../../lib/site';
 ---
 <Site title="Package catalog" description="Explore versioned Axiomvera academy packages and select a project to learn through.">
-  <section class="page-head" data-enter><div class="wrap"><p class="eyebrow">AXIOMVERA PACKAGES</p><h1>Choose a project.<br />Make the path yours.</h1><p class="lead">Each package sets out what to build and why. After a prerequisite assessment, your mentor adapts the curriculum to your goals and tools.</p><a class="text-link" href={path('getting-started/')}>Create a custom academy instead →</a></div></section>
-  <section class="section surface"><div class="wrap"><h2>Available packages</h2><div class="catalog">{packages.map(pkg=><PackageCard {pkg} />)}</div>{packages.length === 0 && <p>No public packages available yet.</p>}</div></section>
+  <section class="page-head catalog-head" data-enter><div class="wrap"><p class="eyebrow">AXIOMVERA PACKAGES</p><h1>Academy packages</h1><p class="lead">Start with a project and a sequence of learning targets. Your mentor checks where to begin and adapts the work to your goals and tools.</p></div></section>
+  <section class="section surface"><div class="wrap"><h2 class="visually-hidden">Available packages</h2><div class="catalog">{packages.map(pkg=><PackageCard {pkg} />)}</div>{packages.length === 0 && <p>No packages are available. You can still start a custom academy.</p>}<a class="text-link" href={path('create-academy/')}>Create a custom academy instead →</a></div></section>
   <section class="section"><div class="wrap"><h2>Design a package</h2><p class="lead">Start with one project, teach observable capabilities, and give new learners a first mission they can attempt on their own.</p><a class="text-link" href={path('package-authoring/')}>Read the authoring guide →</a></div></section>
 </Site>

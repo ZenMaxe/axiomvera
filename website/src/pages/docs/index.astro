@@ -5,6 +5,6 @@ import { path, repo } from '../../lib/site';
 const keys=Object.keys(coreDocs) as CoreDoc[];
 ---
 <Site title="Documentation" description="Read the Axiomvera tutor contract, learning protocols, role boundaries and package specification.">
-  <section class="page-head" data-enter><div class="wrap"><p class="eyebrow">AXIOMVERA CORE</p><h1>Documentation</h1><p class="lead">Read the rules your agents follow and the records that keep an academy portable.</p><a class="text-link" href={repo}>Read the repository ↗</a></div></section>
+  <section class="page-head" data-enter><div class="wrap"><p class="eyebrow">AXIOMVERA CORE</p><h1>Documentation</h1><p class="lead">Setting up your first academy? Start with the setup guide. These references explain what your mentor does and how to carry your work into a new session.</p><div class="actions"><a class="button primary" href={path('getting-started/')}>Set up your academy</a><a class="button secondary" href={path('docs/integrations/')}>Connect your AI tool</a><a class="text-link" href={repo}>Repository ↗</a></div></div></section>
   <div class="section surface"><div class="wrap doc-grid">{keys.map(id=>{const d=document(id);return <a class="doc-card" href={path(['contributing','package-authoring'].includes(id)?`${id}/`:`docs/${id}/`)}><h2>{d.title}</h2><p>{d.description}</p></a>})}</div></div>
 </Site>

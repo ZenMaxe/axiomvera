@@ -2,6 +2,8 @@
 
 See the [release notes](docs/ALPHA-NOTES.md), [final local review](docs/demo/FINAL-REVIEW.md), [dependency findings](docs/validation/ALPHA-DEPENDENCIES.md), and [historical release audit](docs/validation/ALPHA-RELEASE-AUDIT.md). This checklist does not authorize publication.
 
+## Readiness levels
+
 | Area | Release scope | Evidence still needed |
 | --- | --- | --- |
 | Website and Builder | Static Pages release; the Builder produces planning inputs only. | Verify the exact hosted artifact, public routes, and both Builder flows at every release. |

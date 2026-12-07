@@ -1,4 +1,4 @@
-# Axiomvera v0.1.1-alpha release checklist and roadmap
+# Axiomvera v0.1.2-alpha release checklist and roadmap
 
 See the [release notes](docs/ALPHA-NOTES.md), [final local review](docs/demo/FINAL-REVIEW.md), [dependency findings](docs/validation/ALPHA-DEPENDENCIES.md), and [historical release audit](docs/validation/ALPHA-RELEASE-AUDIT.md). This checklist does not authorize publication.
 

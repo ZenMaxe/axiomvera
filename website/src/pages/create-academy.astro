@@ -51,15 +51,14 @@ const groups=[
         </>}
         {i===3 && <>
           <label data-remote hidden>Remote lab availability (optional)<input type="text" name="remote" maxlength="1000" placeholder="For example: authorized Linux VM; no hostnames or credentials" /></label>
-          <details><summary>Optional tools and hardware details</summary><div class="fields">
-            {group.fields.filter(([name])=>name!=='os').map(([name,label,hint])=><label>{label}<input type="text" name={name} maxlength="1000" placeholder={hint} /></label>)}
-          </div></details>
         </>}
       </section>)}
       <section data-step="6" hidden><h2 tabindex="-1">Your academy configuration is ready.</h2><p class="muted">Ready to begin with your AI mentor. Your academy has not been initialized yet.</p>
         <div id="completion-summary" class="completion-summary"><div class="completion-identity"><p class="eyebrow">Your starting point</p><p id="completion-path" class="frame-title"></p>{packages.map(pkg=><div data-completion-package={pkg.id} hidden>{pkg.website.logo && <img src={pkg.website.logo} width="42" height="42" alt="" />}<span>{scope(pkg.id)}{scope(pkg.id) && ' · '}{pkg.status}</span></div>)}</div><dl id="completion-facts"></dl></div>
         <section class="mentor-handoff" aria-labelledby="handoff-heading"><h3 id="handoff-heading">Start a session with your mentor</h3>
-          <div class="output-actions"><button type="button" class="button primary" id="copy-bootstrap">Copy bootstrap prompt</button><button type="button" class="button secondary" id="export-config">Download configuration</button></div>
+          <div class="easy-path" id="easy-path"><p class="eyebrow">EASIEST / ONE PROMPT</p><p><strong>Let your agent do the setup.</strong> For Claude Code, Codex or any AI agent that can run commands. It makes your private copy, then starts your academy with these answers. It asks before every step that creates or writes.</p><button type="button" class="button primary" id="copy-all-in-one">Copy all-in-one prompt</button><p id="easy-status" class="easy-status" role="status"></p></div>
+          <p class="muted small" id="manual-label">Or set it up yourself:</p>
+          <div class="output-actions"><button type="button" class="button secondary" id="copy-bootstrap">Copy bootstrap prompt</button><button type="button" class="button secondary" id="export-config">Download configuration</button></div>
           <div id="handoff-status"></div>
           <ol class="number-list"><li id="new-copy"><a href={path('getting-started/#private-copy')} target="_blank" rel="noopener" aria-describedby="handoff-link-note">Get your private copy</a> of Axiomvera if you don’t have one.</li><li id="existing-copy" hidden>Keep using your existing learner repository. You don’t need to make another copy.</li><li><span id="agent-setup"></span> <a href={path('docs/integrations/')} target="_blank" rel="noopener" aria-describedby="handoff-link-note">Read the AI integration guides</a>.</li><li>Copy the prompt into that session. It includes your answers; the mentor will pick up from there.</li></ol>
 
@@ -77,7 +76,7 @@ const groups=[
   </div></section>
 </Site>
 <script>
-import { bootstrap, configure, containsSecretLikeInput, defaults, importConfiguration, setup, steps, validate, type Answers, type Offer } from '../lib/builder';
+import { allInOne, bootstrap, configure, containsSecretLikeInput, defaults, importConfiguration, setup, steps, validate, type Answers, type Offer } from '../lib/builder';
 const form=document.querySelector<HTMLFormElement>('#builder')!;
 const offers:Offer[]=JSON.parse(document.querySelector('#offers')!.textContent??'[]');
 const key='axiomvera.builder.0.1';
@@ -151,6 +150,7 @@ function issue(result:NonNullable<ReturnType<typeof validate>>){
   const details=node?.closest('details'); if(details)details.open=true;
   node?.focus();
 }
+let easyPrompt='';
 function review(){
   const e=validate(data,offers);if(e){issue(e);return;}
   const config=configure(data,offers), prompt=bootstrap(data,offers);
@@ -170,6 +170,9 @@ function review(){
   field('#new-copy').hidden=data.checkout==='existing';
   field('#existing-copy').hidden=data.checkout!=='existing';
   field('#agent-setup').textContent=plan.instruction;
+  const easy=data.checkout!=='existing'&&data.access!=='chat';
+  field('#easy-path').hidden=!easy;field('#manual-label').hidden=!easy;
+  easyPrompt=allInOne(data,offers);
   const output=field<HTMLTextAreaElement>('#bootstrap-output');
   output.value=prompt;output.setSelectionRange(0,0);output.scrollTop=0;
   const json=field('#json-output');json.replaceChildren();
@@ -209,7 +212,8 @@ field<HTMLInputElement>('#import-config').addEventListener('change',async event=
   } catch(e){notice.textContent=e instanceof Error?e.message:'Could not import configuration.';}
   finally{input.value='';}
 });
-field('#copy-bootstrap').addEventListener('click',async()=>{const output=field<HTMLTextAreaElement>('#bootstrap-output');try{await navigator.clipboard.writeText(output.value);notice.textContent='Bootstrap prompt copied.';}catch{field<HTMLDetailsElement>('#prompt-details').open=true;output.focus();output.select();notice.textContent='Clipboard unavailable. Use your keyboard or touch menu to copy the selection.';}});
+field('#copy-all-in-one').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(easyPrompt);notice.textContent='';field('#easy-status').textContent='Copied. Paste it into your agent.';}catch{const output=field<HTMLTextAreaElement>('#bootstrap-output');output.value=easyPrompt;field<HTMLDetailsElement>('#prompt-details').open=true;output.focus();output.select();notice.textContent='Clipboard unavailable. Use your keyboard or touch menu to copy the selection.';}});
+field('#copy-bootstrap').addEventListener('click',async()=>{field('#easy-status').textContent='';const output=field<HTMLTextAreaElement>('#bootstrap-output');try{await navigator.clipboard.writeText(output.value);notice.textContent='Bootstrap prompt copied.';}catch{field<HTMLDetailsElement>('#prompt-details').open=true;output.focus();output.select();notice.textContent='Clipboard unavailable. Use your keyboard or touch menu to copy the selection.';}});
 field('#copy-json').addEventListener('click',async()=>{
   const json=field('#json-output'), feedback=field('#json-notice');
   try{await navigator.clipboard.writeText(json.textContent??'');feedback.textContent='Configuration JSON copied.';}

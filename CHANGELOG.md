@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.2-alpha — one-prompt setup and blueprint design
+
+- Added an all-in-one prompt to the Academy Builder's final step. An agent that can run commands makes the learner's private copy (with approval), then starts the academy from the Builder answers and asks only for what is missing.
+- Redesigned the website in an engineering-blueprint style: drawing-grid hero, spec-sheet section labels, a learning-cycle timeline, benchmark bars and a restyled Builder.
+- Removed the optional tools and hardware fields from the Builder's laboratory step; the mentor asks about the lab instead.
+- Framework and schema 0.1, the Aether v0.1.0 curriculum, and the benchmark results are unchanged.
+
 ## v0.1.1-alpha — presentation and onboarding
 
 - Updated the homepage and illustrated learning record, Aether package artwork and milestone presentation, and both READMEs.

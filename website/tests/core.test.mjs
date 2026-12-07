@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync,readFileSync } from 'node:fs';
 import Ajv from 'ajv';
 import { parse } from 'yaml';
-import { bootstrap, configure, defaults, frameworkFiles, importConfiguration, setup, validate } from '../src/lib/builder.ts';
+import { allInOne, bootstrap, configure, defaults, frameworkFiles, importConfiguration, setup, validate } from '../src/lib/builder.ts';
 import { validateSvg } from '../src/lib/public-media.ts';
 
 const file=(path)=>new URL(`../../${path}`,import.meta.url);
@@ -88,4 +88,11 @@ test('SVG publishing permits local geometry only',()=>{
   assert.throws(()=>validateSvg(svg('<g style="display:none"/>')),/Unsupported/);
   assert.throws(()=>validateSvg(svg('<image href="external.png"/>')),/Unsupported/);
   assert.throws(()=>validateSvg(svg('<path fill="url(https://example.invalid)"/>')),/Unsupported/);
+});
+
+test('all-in-one prompt makes a private copy before the full bootstrap',()=>{
+  const answers=defaults(offers);
+  const prompt=allInOne(answers,offers);
+  assert.match(prompt,/gh repo create <name> --private --template ZenMaxe\/axiomvera --clone/);
+  assert.ok(prompt.endsWith(bootstrap(answers,offers)));
 });

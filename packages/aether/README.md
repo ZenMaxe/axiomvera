@@ -93,7 +93,9 @@ Aim to write and test a Go service, defend its service and data boundaries, inte
 
 ## Getting started
 
-Make a private copy of the [Axiomvera template](https://github.com/ZenMaxe/axiomvera). Open it in your AI tool. Use the [Aether Builder](https://zenmaxe.github.io/axiomvera/create-academy/?package=aether) for a preselected prompt, or paste:
+**Fastest:** answer the questions in the [Aether Builder](https://zenmaxe.github.io/axiomvera/create-academy/?package=aether), then choose **Copy all-in-one prompt** and paste it into an agent that can run commands, such as Claude Code or Codex. It makes your private copy and starts Aether from your answers, asking before each step that creates or writes files.
+
+**Manual:** make a private copy of the [Axiomvera template](https://github.com/ZenMaxe/axiomvera), open it in your AI tool, and paste:
 
 ```text
 Initialize my academy using the Aether package. Assess what I already know,

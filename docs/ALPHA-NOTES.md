@@ -1,4 +1,10 @@
-# Axiomvera v0.1.1-alpha — release notes
+# Axiomvera v0.1.2-alpha — release notes
+
+This prerelease makes setup shorter. After the Academy Builder's questions, learners can copy one prompt into an agent that can run commands (Claude Code, Codex or similar). The agent makes the private copy with the learner's approval, then starts the academy from their answers and asks only for what is missing. The manual path is unchanged. The website also has a new engineering-blueprint design.
+
+Framework and schema 0.1, the Aether v0.1.0 curriculum and assessments, and benchmark results are unchanged.
+
+## v0.1.1-alpha
 
 Axiomvera is an experimental, open-source Markdown and Git framework for personal AI-assisted academies. This prerelease improves how learners discover a learning path, configure it, and hand off to their own AI mentor.
 

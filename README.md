@@ -10,7 +10,11 @@ Axiomvera is an open-source framework for personal AI-assisted academies.
 
 ## Quick start
 
-1. On GitHub, choose **Use this template → Create a new repository**. Set it to **Private**. For local-only use, download the source from the [alpha release](https://github.com/ZenMaxe/axiomvera/releases/tag/v0.1.1-alpha) and start a fresh Git repository.
+**Fastest: one prompt.** Answer the questions in the [Academy Builder](https://zenmaxe.github.io/axiomvera/create-academy/), then choose **Copy all-in-one prompt** and paste it into an agent that can run commands, such as Claude Code or Codex. The agent makes your private copy, then starts your academy from your answers. It shows each command and waits for your approval before anything that creates or writes files.
+
+**Or set it up yourself:**
+
+1. On GitHub, choose **Use this template → Create a new repository**. Set it to **Private**. For local-only use, download the source from the [alpha release](https://github.com/ZenMaxe/axiomvera/releases/tag/v0.1.0-alpha) and start a fresh Git repository.
 2. Open your copy with your AI tool. Use the [Builder](https://zenmaxe.github.io/axiomvera/create-academy/) to prepare instructions, or paste the [plain bootstrap prompt](prompts/BOOTSTRAP.md). Choose **Aether** for a guided engineering project or **Custom** for your own goal. The optional JSON stores answers; neither export initializes an academy.
 3. Review the proposed design. Approve file writes separately, then follow [your next mission](academy/NEXT_MISSION.md) when it contains a ready action. Use the [resume prompt](prompts/RESUME_SESSION.md) to return in a fresh session. If your agent can’t access files, use the [chat-only setup](integrations/GENERIC_AI_AGENT.md).
 
